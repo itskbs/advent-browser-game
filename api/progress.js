@@ -1,7 +1,7 @@
 import { sql, ensureSchema } from './_db.js';
 import { getSession } from './_auth.js';
 
-const DEFAULT_PROGRESS = { solved: {}, eggs: {}, gift: false };
+const DEFAULT_PROGRESS = { solved: {}, eggs: {}, gift: false, locks: {} };
 
 function normalize(progress) {
   return { ...DEFAULT_PROGRESS, ...(progress || {}) };
@@ -28,7 +28,8 @@ export default async function handler(req, res) {
     if (body.action === 'solve' && body.day) data.solved[body.day] = true;
     else if (body.action === 'egg' && body.id) data.eggs[body.id] = true;
     else if (body.action === 'gift') data.gift = true;
-    else if (body.action === 'reset') next = { solved: {}, eggs: {}, gift: false };
+    else if (body.action === 'lock' && body.day && /^\d{4}-\d{2}-\d{2}$/.test(body.until)) data.locks = { ...data.locks, [body.day]: body.until };
+    else if (body.action === 'reset') next = { ...DEFAULT_PROGRESS, solved: {}, eggs: {}, locks: {} };
     else { res.status(400).json({ error: 'Ungültige Aktion.' }); return; }
 
     await sql`UPDATE users SET progress = ${JSON.stringify(next)}::jsonb WHERE id = ${session.uid}`;

@@ -154,3 +154,8 @@ export const ROOM = {
     return s;
   })(),
 };
+
+// Zusätzliche Hindernisse im Innenraum je nach house.decor, als [x, y]-Kacheln.
+export const DECOR_SOLID = {
+  cartons: [[1, 6], [1, 7], [2, 7], [8, 7], [9, 7], [9, 6]],
+};

@@ -33,5 +33,8 @@ Dann die ausgegebene URL (meist `http://localhost:3000`) öffnen.
 
 - `src/content.js`: NPCs, Geschichten, Rätsel, Easter Eggs. Echte Rätsel kommen in das Objekt `REAL` (Schlüssel = Tag).
 - `src/config.js`: Lösungswort (`SOLUTION_WORDS`, zusammen genau 23 Buchstaben) und `LETTER_ORDER` (feste Durchmischung: Haus n gibt nicht Buchstabe n, sondern muss am 24. Türchen neu geordnet werden).
-- Neuer Quiz-Typ (Sudoku, Schach, Kreuzworträtsel): Modul in `src/quizzes/` mit `async (ui, house) => boolean` schreiben und in `src/quizzes/index.js` eintragen.
+- Quiz-Typen in `src/quizzes/`: `choice` (Optionen als Text oder `{text, reply}`, `lockOnWrong` sperrt das Haus bis morgen), `text`, `textThenChoice` (n Versuche, dann Auswahl), `estimate` (Zahl ± Toleranz, sagt zu hoch/zu niedrig), `sudoku`, `chess` (Matt in N Zügen, `moves` + `board`, Engine in `chessEngine.js`), `code`.
+- Optionale Felder pro Haus in `REAL`: `npcName`, `story`, `win`, `skin` (Hautton), `decor` (z. B. `cartons`), `openUrl` (öffnet nach dem Win-Dialog einen Tab).
+- Bereits gelöste Häuser lassen sich erneut spielen, ohne Auswirkung auf Fortschritt oder Sperren.
+- Neuer Quiz-Typ (Kreuzworträtsel o. Ä.): Modul in `src/quizzes/` mit `async (ui, house) => boolean` schreiben und in `src/quizzes/index.js` eintragen.
 - `api/`: Login (`login.js`), Logout (`logout.js`), Session-Check (`me.js`), Fortschritt (`progress.js`), gemeinsame Helfer (`_db.js`, `_auth.js`).

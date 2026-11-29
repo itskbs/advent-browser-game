@@ -1,5 +1,5 @@
 import { TILE, VIEW_W, VIEW_H, DAYS, SOLUTION, SOLUTION_WORDS, CHEAT, SOLVE_ALL, NOW, isUnlocked, giftUnlocked, applyAdmin, setCheat, unlockDay } from './config.js';
-import { buildWorld, ROOM, MAP_W, MAP_H } from './world.js';
+import { buildWorld, ROOM, MAP_W, MAP_H, DECOR_SOLID } from './world.js';
 import { HOUSES, GIFT, EGGS } from './content.js';
 import { loadState } from './state.js';
 import { createUI } from './ui.js';
@@ -142,7 +142,7 @@ async function boot() {
   function blocked(tx, ty) {
     if (game.scene === 'interior') {
       if (tx < 0 || ty < 0 || tx >= ROOM.w || ty >= ROOM.h) return true;
-      return ROOM.solid[ty][tx];
+      return ROOM.solid[ty][tx] || !!DECOR_SOLID[game.house?.decor]?.some(([x, y]) => x === tx && y === ty);
     }
     if (tx < 0 || ty < 0 || tx >= MAP_W || ty >= MAP_H) return true;
     if (world.solid[ty][tx]) return true;
