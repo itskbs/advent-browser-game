@@ -1,5 +1,5 @@
 import { TILE, VIEW_W, VIEW_H, isUnlocked, giftUnlocked } from './config.js';
-import { MAP_W, MAP_H, T, GIFT_HOUSE, SPORTS_FIELD, SCHOOL, KINDERGARTEN, PLAYGROUND, ROOM } from './world.js';
+import { MAP_W, MAP_H, T, GIFT_HOUSE, SPORTS_FIELD, SCHOOL, KINDERGARTEN, PLAYGROUND, ROOM, DECOR_SOLID } from './world.js';
 
 const rect = (ctx, c, x, y, w, h) => { ctx.fillStyle = c; ctx.fillRect(x, y, w, h); };
 
@@ -388,6 +388,20 @@ export function drawWorld(ctx, game, bg, t) {
   ctx.restore();
 }
 
+
+// Umzugskarton auf Kachel (tx, ty); stack = Höhe in Kartons (1 oder 2), tilt leichter Versatz fürs Chaos
+function drawCarton(ctx, tx, ty, stack = 1, tilt = 0) {
+  for (let i = 0; i < stack; i++) {
+    const x = tx * TILE + 1 + (i ? tilt : 0), y = ty * TILE + 3 - i * 10;
+    rect(ctx, 'rgba(0,0,0,.25)', x + 1, y + 12, 14, 2);
+    rect(ctx, '#a67c4a', x, y + 2, 14, 11);
+    rect(ctx, '#c49a62', x, y, 14, 3);          // Deckel
+    rect(ctx, '#d9b27a', x + 6, y, 2, 13);      // Klebeband
+    rect(ctx, '#8a6232', x, y + 12, 14, 1);
+    rect(ctx, '#fff', x + 9, y + 6, 3, 3);      // Aufkleber
+  }
+}
+
 export function drawInterior(ctx, game, t) {
   const { player: p, house } = game;
   const ox = (VIEW_W - ROOM.w * TILE) / 2, oy = (VIEW_H - ROOM.h * TILE) / 2;
@@ -442,6 +456,10 @@ export function drawInterior(ctx, game, t) {
     rect(ctx, '#ffd85a', x + 6, y - 2, 4, 4);
     [[4, 20, '#e84c4c'], [10, 22, '#f2c94c'], [7, 13, '#4cc3e8'], [9, 8, '#e84c4c'], [6, 17, '#f2c94c']].forEach(([dx, dy, c]) => rect(ctx, c, x + dx, y + dy, 2, 2));
   } });
+  if (game.house.decor === 'cartons') {
+    const spots = [[1, 6, 2, 1], [1, 7, 1, 0], [2, 7, 1, 0], [8, 7, 1, 0], [9, 7, 2, -1], [9, 6, 1, 1]];
+    for (const [tx, ty, stack, tilt] of spots) items.push({ y: ty * TILE + TILE - 1, draw: () => drawCarton(ctx, tx, ty, stack, tilt) });
+  }
   items.push({ y: ROOM.npc.y * TILE + TILE, draw: () => drawChar(ctx, ROOM.npc.x * TILE + 8, ROOM.npc.y * TILE + 15, 'down', 0, game.house.npc.pal) });
   items.push({ y: p.y, draw: () => drawChar(ctx, p.x, p.y, p.dir, p.moving ? [0, 1, 0, 3][Math.floor(t / 130) % 4] : 0, PLAYER_PAL) });
   items.sort((a, b) => a.y - b.y).forEach((i) => i.draw());

@@ -31,67 +31,112 @@ const WRONG = [
 
 const PLACEHOLDER_KINDS = ['Sudoku', 'Kreuzworträtsel', 'Schachpuzzle', 'Logikrätsel', 'Bilderrätsel'];
 
-// Echte Rätsel für die Häuser. Tag 5 und 6 bleiben vorerst bewusst leer (Platzhalter).
+// Echte Rätsel für die Häuser. Optionale Felder pro Eintrag: npcName, story, win, skin (Hautton), decor (Raumdeko).
 const REAL = {
   1: {
-    type: 'text',
+    type: 'choice',
+    npcName: 'Bürgermeister',
     story: [
-      'Hey, da bist du ja! Weißt du noch, wie wir uns kennengelernt haben?',
-      'Burger in Berlin, und hinterher gab es noch Eis vom Späti um die Ecke.',
-      'Weißt du noch genau, was du uns damals mitgebracht hast?',
+      'Hey, da bist du ja endlich! Willkommen im Weihnachtsdorf von Cäci! Ich bin heute dein erstes Rätsel für das Lösungswort. Auf deiner Reise bis zum 24. Dezember laufen dir verschiedene Rätsel über den Weg.',
+      'Wir fangen heute einfach an:\nUnter manchen Bedingungen lernt man Menschen erst so richtig kennen. Manchmal ist das positiv, manchmal negativ, manchmal aber auch ekelhaft.',
     ],
-    question: 'Weißt du noch, was du uns damals vom Späti mitgebracht hast, nachdem wir Burger gegessen hatten? Welches Eis hast du gekauft?',
-    accept: ['nogger choc', 'noggerchoc', 'nogger-choc'],
+    question: 'Was würdest du sagen ist die perfekte Menge an BurgerPattys auf einen Burger?',
+    options: [
+      { text: 'A: 2', reply: 'Zwei Pattys: vermutlich die perfekte Balance mit allen Komponenten des Burgers. Aber das ist nicht die Antwort, die ich suche!' },
+      { text: 'B: 3', reply: 'Drei Pattys: slightly unbalanced, aber noch okay. Trotzdem nicht meine Antwort!' },
+      { text: 'C: 4', reply: 'Vier Pattys? Hmm, okay? Nein, das ist es auch nicht.' },
+      { text: 'D: 5' },
+    ],
+    answer: 3,
+    win: 'Fünf?! Welcher Perverse würde sich 5 Pattys bestellen? Das ist fast ein halbes Kilo Hackfleisch. Wenn man 2 runter nimmt, dann sind immer noch 3 drauf?! ... Naja. Richtig ist es trotzdem.',
   },
   2: {
-    type: 'sudoku',
-    question: 'Ein kleines Sudoku zum Aufwärmen: Jede Zahl von 1 bis 4 darf in jeder Zeile, Spalte und jedem 2x2-Block nur einmal vorkommen.',
-    puzzle: [
-      [1, 0, 3, 4],
-      [0, 4, 1, 2],
-      [2, 1, 4, 3],
-      [4, 3, 2, 0],
+    type: 'textThenChoice',
+    npcName: 'Spätibesitzer',
+    story: [
+      'Ey, weeßte noch, wie du Sinje und Kevin det erste Mal in Berlin jetroffen hast?',
+      'Erst lecker Burger (mit max. zwee Pattys, allet andere wär krank!) und denn hast du uns am Späti ein Eis ausjegeben.',
     ],
-    solution: [
-      [1, 2, 3, 4],
-      [3, 4, 1, 2],
-      [2, 1, 4, 3],
-      [4, 3, 2, 1],
-    ],
+    question: 'Kannste dich noch dran erinnern, welches?',
+    accept: ['nogger choc', 'noggerchoc', 'nogger-choc'],
+    maxTries: 3,
+    fallbackIntro: 'Na, det wird nüscht. Ick helf dir auf die Sprünge: Es war eins von diesen hier.',
+    fallbackOptions: ['Flutschfinger', 'NoggerChoc', 'Magnum', 'Calippo Cola'],
+    fallbackAnswer: 1,
   },
   3: {
     type: 'chess',
-    question: 'Ein kniffligeres Schachrätsel: Weiß ist am Zug. Finde das Matt in einem Zug – und überlege genau, welche Fluchtfelder gedeckt sind!',
-    board: [
-      [null, null, null, null, null, null, null, 'bK'],
-      [null, null, null, null, null, null, null, null],
-      [null, null, null, null, null, null, 'wK', null],
-      [null, null, null, null, null, null, null, null],
-      [null, null, null, null, null, null, null, null],
-      [null, null, null, null, null, null, null, null],
-      ['wQ', null, null, null, null, null, null, null],
-      [null, null, null, null, null, null, null, null],
+    npcName: 'Cagnus Marlsen',
+    story: [
+      'Hei Joshua, schön dich hier zu sehen. Ich habe gehört, dass du ein ambitionierter Schachprofi bist. Kannst du mir bei der Stellung helfen?',
     ],
-    accept: ['Qa8', 'a2a8'],
+    question: 'Eine harte Nuss: Finde die drei besten Züge.',
+    moves: 3,
+    board: [
+      [null, null, null, null, null, 'bR', 'wQ', null],
+      [null, null, 'bK', null, null, null, null, 'wK'],
+      [null, null, null, null, null, null, null, null],
+      [null, null, null, null, null, null, null, null],
+      [null, null, null, null, null, null, 'bN', null],
+      [null, null, null, null, null, null, null, null],
+      [null, 'wQ', null, null, 'wP', null, null, 'wR'],
+      ['wN', null, null, null, null, null, null, null],
+    ],
+    win: 'Danke für deine Hilfe! Ich wünsch dir noch eine gute Reise! Vielleicht laufen wir uns nochmal über den Weg 🙂',
   },
   4: {
-    type: 'text',
+    type: 'choice',
+    lockOnWrong: true,
     question:
-      'Ein kleines Logikrätsel: Flinke, Bimmel und Krümel haben je eine andere Mützenfarbe (rot, grün, blau) ' +
-      'und backen je eine andere Plätzchensorte (Zimtsterne, Vanillekipferl, Spekulatius).\n\n' +
-      '1. Wer die rote Mütze trägt, backt keine Zimtsterne.\n' +
-      '2. Bimmel mag die Farbe Grün nicht.\n' +
-      '3. Krümel backt Vanillekipferl.\n' +
-      '4. Flinke trägt die rote Mütze.\n\n' +
-      'Wer backt die Zimtsterne?',
-    accept: ['bimmel'],
+      'Ein Logikrätsel für Profis: Fünf Wichtel – Flinke, Bimmel, Krümel, Zipfel und Pünktchen – wohnen nebeneinander in den Häusern 1 bis 5 (von links nach rechts). ' +
+      'Jeder trägt eine andere Mützenfarbe (rot, grün, blau, gelb, weiß) und backt eine andere Plätzchensorte (Zimtsterne, Vanillekipferl, Spekulatius, Lebkuchen, Butterplätzchen).\n\n' +
+      '1. Flinke wohnt im ersten Haus.\n' +
+      '2. Wer die rote Mütze trägt, wohnt direkt neben Flinke.\n' +
+      '3. Die grüne Mütze hängt im Haus direkt rechts neben der blauen.\n' +
+      '4. Bimmel backt Vanillekipferl.\n' +
+      '5. Krümel trägt die gelbe Mütze.\n' +
+      '6. Wer Zimtsterne backt, wohnt direkt rechts neben dem Wichtel mit der grünen Mütze.\n' +
+      '7. Der Spekulatius-Bäcker trägt Weiß.\n' +
+      '8. Pünktchen wohnt nicht neben Flinke.\n' +
+      '9. Der Wichtel im mittleren Haus backt Lebkuchen.\n\n' +
+      'Wer backt die Zimtsterne? Achtung: Bei einer falschen Antwort musst du bis morgen warten!',
+    options: ['a) Zipfel', 'b) Krümel', 'c) Pünktchen'],
+    answer: 1,
+  },
+  5: {
+    type: 'text',
+    npcName: 'Kevins Philippinische Tante',
+    story: [
+      'Hi Joshua, kumusta ka? Kevin hatte mich gefragt, welche Farbe die Mütze von Kevins Opa hat.',
+      'Kannst du kurz vorbei schauen und nachgucken? Kevins Opa sitzt gerne auf der Terrasse (6°44\'56.9"N 125°22\'04.3"E).',
+    ],
+    question: 'Welche Farbe hat die Mütze von Kevins Opa?',
+    accept: ['rot', 'red'],
+  },
+  6: {
+    type: 'estimate',
+    npcName: 'Herr Fritz Box',
+    story: [
+      'Andreas war damals sehr bedacht, wer Zugang zum WLAN in Kronshausen bekommt.',
+      'Ich weiß nicht genau, wie lange es bei dir war, aber bei Kevin war es etwas länger.',
+    ],
+    question: 'Was glaubst du, wie lange hat es gedauert, bis Kevin Zugang zum WLAN bekommen hat? (In Monaten)',
+    target: 20,
+    tolerance: 0.1,
   },
   7: {
     type: 'text',
-    question: 'Was ist eigentlich unser liebstes gemeinsames Hobby?',
+    npcName: 'Herr Anpacken',
+    decor: 'cartons',
+    story: [
+      'Schön dich zu sehen! In den letzten Jahren hast du mit Kevin schon einige Dinge erlebt.',
+      'Nichts übertrifft allerdings die gemeinsame Zeit mit eurem liebsten Hobby.',
+    ],
+    question: 'Welches Hobby ist gemeint?',
     accept: ['umzug', 'umzüge', 'umzuege'],
     hintAfter: 5,
     hint: 'Hinweis: Es gibt nichts Schöneres als Kartons und Waschmaschinen.',
+    win: 'Ich wusste, dass ihr es gerne mögt!\n\nHast du zufällig mal bald Zeit? Und kannst du die Gurte für die Waschmaschine mitbringen?',
   },
   8: {
     type: 'sudoku',
@@ -121,48 +166,59 @@ const REAL = {
   },
   9: {
     type: 'chess',
-    question: 'Ein einfaches Schachrätsel: Weiß ist am Zug. Finde das Matt in einem Zug!',
+    npcName: 'Fobby Bisher',
+    question: 'Ein richtig kniffliges Schachrätsel: Finde die drei besten Züge!',
+    moves: 3,
     board: [
-      [null, null, null, null, 'bK', null, null, null],
+      [null, 'wK', null, null, null, null, null, null],
       [null, null, null, null, null, null, null, null],
-      [null, null, null, null, 'wK', null, null, null],
+      ['bP', null, null, null, null, null, 'bN', null],
+      [null, null, 'wP', null, null, 'wR', 'bN', null],
       [null, null, null, null, null, null, null, null],
-      [null, null, null, null, null, null, null, 'wQ'],
+      ['wP', null, null, null, null, null, 'wR', null],
       [null, null, null, null, null, null, null, null],
-      [null, null, null, null, null, null, null, null],
-      [null, null, null, null, null, null, null, null],
+      [null, null, null, 'bK', null, null, null, 'wN'],
     ],
-    accept: ['Qh8', 'h4h8'],
   },
   10: {
-    type: 'code',
-    question:
-      'Eine kleine Programmieraufgabe: Ein Zähler startet bei 0. Gehe alle Zahlen von 1 bis 100 durch: Ist die Zahl durch 3 teilbar, ' +
-      'addiere sie zum Zähler. Ist sie durch 5 teilbar (aber nicht durch 3), subtrahiere sie vom Zähler. Alle anderen Zahlen werden ' +
-      'ignoriert. Wie lautet der Endwert des Zählers?',
-    accept: ['948'],
+    type: 'text',
+    npcName: 'Jörg Seiffert',
+    story: [
+      'Moin Joshua, altes Scheißhaus! Du und ick wir lieben ja Curryworscht, wa?!',
+      'Bevor dir ein Currywurstfiasko passiert und dir die Currywurst vom Teller rollt und auf dem Boden platscht (Hab gehört, dass das Kevin schonmal in der Kantine passiert ist), brauchen wir eine Pommes Bremse, aber zügig!',
+    ],
+    question: 'Wie viele Schnitte braucht die Wurst dafür?',
+    accept: ['13', 'dreizehn'],
   },
   11: {
     type: 'text',
+    npcName: 'Oppenheimer',
     story: [
-      'Weißt du noch, was wir beide damals aus lauter kleinen Teilen gebaut haben?',
-      'Wir haben einfach immer weitergemacht, bis das Ding quer durch den ganzen Raum reichte.',
-      'Ich frage mich echt, ob du dich noch erinnerst …',
+      'Hallo mein Freund! Ich habe gehört, dass du auch ein großer Erfinder, Entdecker und Ingenieur bist?',
+      'In meinen Kreisen redet man viel über eine von deinen Entdeckungen... Du hast einfach nicht aufgehört, bis die Erfindung quer durch den ganzen Raum ging!',
     ],
     question:
-      'Erinnerst du dich noch an das Ding, das wir mal literally endlos aneinandergeklebt haben, bis die Schlange quer durchs Zimmer reichte? ' +
-      'Falls nicht: Ich hab dir dazu am 11.09.2023 ein Bild geschickt — schau da noch mal nach.',
+      'Mit welchen Gegenständen hast du die Maschine nochmal gebaut?\n' +
+      'Mein hochachtungsvoller Kollege Kevin hat dir dazu am 11.09.2023 ein Bild geschickt.',
     accept: ['strohhalm', 'strohhalme'],
   },
   12: {
     type: 'code',
-    question:
-      'Eine kleine Programmieraufgabe: Der Hinweis wurde mit ROT13 verschlüsselt (jeder Buchstabe um 13 Stellen im Alphabet verschoben, ' +
-      'A→N, B→O, usw.). Entschlüssle: JRE QNF YVRFG VFG OYBQ',
+    npcName: 'Klaus Code',
+    story: [
+      'Schön, dass du da bist! Fast hätte ich den 12. Dezember verschlafen. Wo war ich stehen geblieben?',
+      'Aber genug geplaudert. Ich habe eine Frage an dich!',
+    ],
+    question: 'Der Hinweis wurde verschlüsselt. Entschlüssle: JRE QNF YVRFG VFG OYBQ',
     accept: ['wer das liest ist bloed', 'wer das liest ist blöd'],
   },
   13: {
     type: 'sudoku',
+    npcName: '(Quer-)Denker Daniel',
+    story: [
+      'Na, wenn das nicht Joshua ist! Ich habe dich schon erwartet. Bei dir weiß man ja nie, ob du quer denkst oder einfach nur quer parkst.',
+      'Man erzählt sich, dass du und Kevin schon so manches Mal um die Ecke gedacht habt, vor allem beim Kistenschleppen. Dann schaffst du das hier bestimmt auch.',
+    ],
     question: 'Noch ein Sudoku, diesmal etwas schwerer: Jede Zahl von 1 bis 9 darf in jeder Zeile, Spalte und jedem 3x3-Block nur einmal vorkommen.',
     puzzle: [
       [7, 0, 6, 8, 9, 1, 0, 3, 4],
@@ -192,7 +248,8 @@ const REAL = {
     npcName: 'Kunde im Frisörstuhl',
     story: [
       'Du betrittst den Frisörsalon. Auf dem Stuhl sitzt ein Kunde und starrt unschlüssig in den Spiegel.',
-      'Du sprichst ihn an und fragst, ob du helfen kannst. Er erzählt, dass er sich einfach nicht entscheiden kann, welche Frisur er haben möchte.',
+      'Du sprichst ihn an und fragst, ob du helfen kannst. Er erzählt, dass er sich einfach nicht entscheiden kann, welche Frisur er haben möchte. ' +
+        'Er sagt: „Ich möchte eine Hipster-Frisur aus der Mitte/Ende der 2010er-Jahre. Man soll sehen, dass ich ein junger, urbaner Mann in einem kreativen Beruf bin.“',
       'Vielleicht hast du ja eine Idee …',
     ],
     question: 'Welche Frisur schlägst du ihm vor?',
@@ -200,31 +257,47 @@ const REAL = {
   },
   15: {
     type: 'chess',
-    question: 'Ein einfaches Schachrätsel: Weiß ist am Zug. Finde das Matt in einem Zug!',
-    board: [
-      ['bK', null, null, null, null, null, null, null],
-      [null, null, 'wK', null, null, null, null, null],
-      [null, null, null, null, null, null, null, null],
-      [null, null, null, null, null, null, null, null],
-      [null, null, null, null, null, null, null, null],
-      [null, null, null, null, null, null, null, null],
-      [null, null, null, null, null, null, null, null],
-      [null, null, null, null, null, null, null, 'wR'],
+    npcName: 'Karry Gasparov',
+    story: [
+      'Joshua! Schachmatt, du bist pünktlich. Ich habe gehört, du schiebst Bauern schneller als Kevin Umzugskartons.',
+      'Heute wird es ernst: Ich habe eine Stellung, bei der selbst Kevin Schnappatmung bekommt. Mal sehen, ob du kühlen Kopf behältst.',
     ],
-    accept: ['Ra1', 'h1a1'],
+    question: 'Das schwerste Schachrätsel: viele Figuren, nur ein Weg. Finde die drei besten Züge!',
+    moves: 3,
+    board: [
+      [null, null, null, null, null, null, null, 'wQ'],
+      ['bR', null, null, null, null, null, null, null],
+      [null, null, null, null, null, 'bR', null, null],
+      ['wP', null, 'wK', null, null, 'bB', 'wR', null],
+      [null, null, 'wR', null, null, null, null, null],
+      [null, null, null, null, null, null, null, null],
+      [null, 'bK', null, null, null, null, null, null],
+      [null, null, null, null, null, null, null, 'wN'],
+    ],
   },
   16: {
-    type: 'code',
-    question: 'Eine kleine Programmieraufgabe: Nimm alle Zahlen von 1 bis 500. Zähle, wie viele davon Primzahlen sind.',
-    accept: ['95'],
+    type: 'text',
+    npcName: 'Thore Fröllje',
+    story: [
+      'Moin, willkommen bei Fröllje! Ach mensch, Joshua! Schön dich zu sehen, grüß Kevin von mir. Er hat früher so fleißig hier in Grabstede gearbeitet.',
+      'Komischerweise wurde er damals immer mit einem DSDS-Star verwechselt...',
+    ],
+    question: 'Weißt du noch, wer gemeint war? Es stand zumindest auch mal vor 9 Jahren in unseren Rezensionen.',
+    accept: ['menderez', 'menderes'],
   },
   17: {
     type: 'text',
-    question: 'Ich habe eine rote Nase, fliege aber nie allein, sondern immer mit acht anderen. Wer bin ich?',
-    accept: ['rudolf', 'rudolph'],
+    npcName: 'Michael Watkins',
+    story: [
+      'Das Jahr 2026 ist bald vorbei. Viel ist in dem Jahr passiert und dann startet das Jahr 2027.',
+      'Auch nächstes Jahr steht wieder viel an. Sowohl in den ersten 24,66% des Jahres als auch in den restlichen 75,34% des Jahres.',
+    ],
+    question: 'Das Lösungswort findest du auf S. 167 (3. Wort).',
+    accept: ['traps'],
   },
   18: {
     type: 'text',
+    npcName: 'Karin Ritter',
     story: [
       'Ach, wie gut, dass du da bist! Ich hätte jetzt so Lust auf eine Zigarette …',
       'Aber ich habe absolut keinen Tabak mehr. Kannst du mir einen Gefallen tun?',
@@ -234,35 +307,43 @@ const REAL = {
     accept: ['pepe'],
   },
   19: {
-    type: 'chess',
-    question:
-      'Noch ein kniffligeres Schachrätsel: Weiß ist am Zug. Finde das Matt in einem Zug – zähl alle Fluchtfelder des Königs durch!',
-    board: [
-      [null, null, null, null, null, null, 'bK', null],
-      [null, null, null, null, null, null, null, null],
-      [null, null, null, null, null, null, 'wK', null],
-      [null, null, null, null, null, null, null, null],
-      [null, null, null, null, null, null, null, null],
-      [null, null, null, null, null, null, null, null],
-      [null, null, null, null, null, null, null, null],
-      ['wR', null, null, null, null, null, null, null],
+    type: 'choice',
+    lockOnWrong: true,
+    npcName: 'Richter Alexander Hold',
+    story: ['Ein Verurteilter muss sich eines von drei Toren für seine Hinrichtung aussuchen.'],
+    question: 'Hinter welchem Tor hat er die besten Überlebenschancen?\nAchtung: Bei einer falschen Antwort musst du bis morgen warten!',
+    options: [
+      'Tor 1: Hinter diesem Tor lodert ein riesiges, tödliches Feuer.',
+      'Tor 2: Hinter diesem Tor warten schwer bewaffnete Mörder auf ihr nächstes Opfer.',
+      'Tor 3: Hinter diesem Tor befindet sich ein gefährlicher Löwe, der seit mehreren Jahren nichts mehr zu fressen bekommen hat.',
     ],
-    accept: ['Ra8', 'a1a8'],
+    answer: 2,
   },
   20: {
-    type: 'code',
-    question: 'Eine kleine Programmieraufgabe: Berechne die Quersumme (Summe aller Ziffern) von 2 hoch 20.',
-    accept: ['31'],
+    type: 'text',
+    npcName: 'Jörg Seiffert',
+    story: ['Moin Joshua, altes Scheißhaus! Fleisch ist ja mein Gemüse.'],
+    question: 'Was empfehle ich Vegetariern, wenn sie zu mir in den Imbiss kommen?',
+    accept: ['taxi'],
   },
   21: {
     type: 'text',
-    question:
-      'Erinnerst du dich an unseren Ballermann-Fehlkauf? Wir waren so betrunken, dass wir unser ganzes Geld für sinnlosen Kram ' +
-      'ausgegeben haben. Was haben wir uns damals gekauft?',
-    accept: ['bucket hat', 'bucket hats', 'eimerhut', 'sonnenbrille', 'sonnenbrillen'],
+    npcName: 'Helmut',
+    skin: '#7a4a28',
+    story: [
+      'Hola! Du bist doch einer von den Trotteln, den ich damals am Ballermann abgezogen habe und unnötige Dinge verkauft habe.',
+      'Man, ihr wart so betrunken und habt wirklich jeden Mist gekauft.',
+    ],
+    question: 'Weißt du noch, was das alles war?',
+    accept: ['buckethat', 'buckethats', 'bucket hat', 'bucket hats', 'eimerhut', 'sonnenbrille', 'sonnenbrillen'],
   },
   22: {
     type: 'sudoku',
+    npcName: 'Sebastian Jacoby',
+    story: [
+      'Joshua! Pünktlich auf die Minute, so wie ich dich kenne. Na gut, fast.',
+      'Heute gibt es keine Quatschfragen mehr, nur Zahlen, Logik und ein bisschen Nervenkitzel. Genau dein Ding, oder?',
+    ],
     question: 'Das letzte Sudoku, und das ist wirklich schwer: Jede Zahl von 1 bis 9 darf in jeder Zeile, Spalte und jedem 3x3-Block nur einmal vorkommen.',
     puzzle: [
       [0, 0, 0, 0, 0, 0, 0, 0, 0],
@@ -289,6 +370,7 @@ const REAL = {
   },
   23: {
     type: 'text',
+    npcName: 'José',
     story: [
       'Oh, hallo! Ich suche etwas ganz Bestimmtes... Und bin schon die ganze ZEIT am Überlegen. Vielleicht kannst du mir helfen?',
       "Eines eurer am meisten besuchten Orte für einen Kurzurlaub... Dort gibt's doch ein schönes Schloss bzw. Hotel in der Nähe? " +
@@ -296,8 +378,9 @@ const REAL = {
         'echt viel Geld verdienen. Vielleicht sind wir auch irgendwann mal dabei? Vermutlich nicht... Ich glaube, dafür ist die ZEIT schon vorbei :(',
       'Ich frage mich bei sowas immer, woher bzw. von wem das ganze Geld kommt? Hm, naja. Kannst du mir helfen? Wir haben kaum noch ZEIT bis Heiligabend.',
     ],
-    question: 'Na, weißt du, was gesucht ist?',
+    question: 'Gesucht ist ein Sponsor eines Events. Aber welches Event und welcher Sponsor?',
     accept: ['chrono24', 'chrono 24'],
+    win: 'Richtig! Du hast fast alle Rätsel gelöst. Jetzt fehlt nur noch das letzte Türchen. Trotzdem ein guter Zeitpunkt sich selbst mal etwas zeitloses zu gönnen!',
     openUrl: 'https://chrono24.com',
   },
 };
@@ -325,12 +408,12 @@ export const HOUSES = Array.from({ length: DAYS }, (_, i) => {
   return {
     day,
     letter: SOLUTION[LETTER_ORDER[i]],
-    npc: { name: r?.npcName ?? name, pal: { tunic, hat: tunic, skin: '#f0c090', beard: i % 3 === 0 } },
+    npc: { name: r?.npcName ?? name, pal: { tunic, hat: tunic, skin: r?.skin ?? '#f0c090', beard: i % 3 === 0 } },
+    decor: r?.decor ?? null,
     story: r?.story ?? [INTROS[i % INTROS.length](day), STORIES[i % STORIES.length], 'Aber genug geplaudert. Ich habe eine Frage an dich!'],
     quiz: r ?? placeholderQuiz(day),
     wrong: WRONG,
-    win: 'Richtig! Das hast du fein gemacht. Du verdienst eine Belohnung.',
-    replay: 'Schön, dich wiederzusehen! Du hast mein Rätsel ja schon gelöst. Hier ist mein Buchstabe noch einmal:',
+    win: r?.win ?? 'Richtig! Das hast du fein gemacht. Du verdienst eine Belohnung.',
   };
 });
 

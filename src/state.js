@@ -3,7 +3,7 @@
 // (für ein reaktionsschnelles HUD) und synchronisieren im Hintergrund mit dem Server.
 
 export async function loadState(onChange) {
-  let data = { solved: {}, eggs: {}, gift: false };
+  let data = { solved: {}, eggs: {}, gift: false, locks: {} };
   try {
     const res = await fetch('/api/progress');
     if (res.ok) data = { ...data, ...(await res.json()) };
@@ -21,6 +21,7 @@ export async function loadState(onChange) {
     get solved() { return data.solved; },
     get eggs() { return data.eggs; },
     get gift() { return data.gift; },
+    get locks() { return data.locks ?? {}; },
     solve(day) {
       if (data.solved[day]) return;
       data.solved[day] = true;
@@ -39,8 +40,13 @@ export async function loadState(onChange) {
       onChange?.();
       sync({ action: 'gift' });
     },
+    lockDay(day, until) {
+      data.locks = { ...(data.locks ?? {}), [day]: until };
+      onChange?.();
+      sync({ action: 'lock', day, until });
+    },
     reset() {
-      data = { solved: {}, eggs: {}, gift: false };
+      data = { solved: {}, eggs: {}, gift: false, locks: {} };
       onChange?.();
       sync({ action: 'reset' });
     },
