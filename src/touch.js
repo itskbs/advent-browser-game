@@ -5,11 +5,13 @@ export const isTouch = (() => {
   try { return matchMedia('(pointer: coarse)').matches || new URLSearchParams(location.search).has('touch'); } catch { return false; }
 })();
 
+// Schon beim Laden setzen, damit auch Login und Intro die Touch-Texte zeigen
+if (isTouch) document.documentElement.classList.add('touch');
+
 const DIRS = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'];
 
 export function initTouchControls() {
   if (!isTouch) return { setActive() {} };
-  document.documentElement.classList.add('touch');
 
   const root = document.createElement('div');
   root.id = 'touch';

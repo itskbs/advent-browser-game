@@ -87,11 +87,18 @@ const REAL = {
   4: {
     type: 'choice',
     lockOnWrong: true,
+    npcName: 'Albert Zweistein',
+    story: [
+      'Joshua, wie schön! Ich bin Albert Zweistein, der kleine Bruder von dem mit den wilden Haaren. Von mir stammt das berühmte Wichtel-Rätsel, das angeblich nur zwei von hundert Menschen lösen.',
+      'Kevin hat mir erzählt, dass du gern knobelst und ungern aufgibst. Das trifft sich gut, denn heute brauchst du beides. Nimm dir ruhig Zettel und Stift, ich verrate es auch niemandem.',
+      'Aber Vorsicht: Hier darfst du nur einmal raten. Wer danebenliegt, muss bis morgen warten. Denk also in Ruhe nach, Eile ist etwas für Leute ohne Zettel.',
+    ],
+    win: 'Krümel, ganz genau! Damit gehörst du offiziell zu den zwei Prozent. Ich sage Kevin Bescheid, dass er dich ab sofort mit Respekt behandeln muss.',
     question:
       'Ein Logikrätsel für Profis: Fünf Wichtel – Flinke, Bimmel, Krümel, Zipfel und Pünktchen – wohnen nebeneinander in den Häusern 1 bis 5 (von links nach rechts). ' +
-      'Jeder trägt eine andere Mützenfarbe (rot, grün, blau, gelb, weiß) und backt eine andere Plätzchensorte (Zimtsterne, Vanillekipferl, Spekulatius, Lebkuchen, Butterplätzchen).\n\n' +
+      'Jeder trägt eine andere Mützenfarbe (orange, grün, blau, gelb, weiß) und backt eine andere Plätzchensorte (Zimtsterne, Vanillekipferl, Spekulatius, Lebkuchen, Butterplätzchen).\n\n' +
       '1. Flinke wohnt im ersten Haus.\n' +
-      '2. Wer die rote Mütze trägt, wohnt direkt neben Flinke.\n' +
+      '2. Wer die orangefarbene Mütze trägt, wohnt direkt neben Flinke.\n' +
       '3. Die grüne Mütze hängt im Haus direkt rechts neben der blauen.\n' +
       '4. Bimmel backt Vanillekipferl.\n' +
       '5. Krümel trägt die gelbe Mütze.\n' +

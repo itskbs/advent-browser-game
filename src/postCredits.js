@@ -50,7 +50,7 @@ function createMusic() {
   };
 }
 
-function snow(canvas) {
+export function snow(canvas) {
   const ctx = canvas.getContext('2d');
   let w = 0, h = 0, flakes = [], id = 0;
   const fit = () => {
