@@ -25,6 +25,7 @@
       <p>Wenn das Lösungswort korrekt ist, dann hast du es dir verdient dein großes Geschenktütchen zu öffnen!</p>
       <p>Für jedes gelöste Rätsel bekommst du einen Buchstaben! Am 24. Dezember öffnet sich das große Geschenkhaus in der Dorfmitte, und du musst die Buchstaben zum richtigen Lösungswort eingeben.</p>
       <p><strong>Steuerung:</strong> Pfeiltasten oder WASD zum Laufen, Enter / Leertaste / E zum Sprechen und Weiterklicken, Esc zum Abbrechen.</p>
+      <p class="touch-only"><strong>Auf dem Handy:</strong> Steuerkreuz unten links zum Laufen, A zum Sprechen, Antworten und Dialoge einfach antippen.</p>
       <button id="intro-close" type="button">Los geht's!</button>
     </div>
   </div>
@@ -41,6 +42,8 @@
           <ul id="choices" hidden></ul>
           <input id="answer" type="text" autocomplete="off" spellcheck="false" hidden>
           <div id="board" hidden></div>
+          <div id="pad" hidden></div>
+          <div id="actions" hidden></div>
           <div id="hint" hidden>&#9660;</div>
         </div>
       </div>
@@ -60,7 +63,7 @@
       </aside>
     </div>
     <footer>
-      Pfeiltasten / WASD: laufen &nbsp;·&nbsp; Enter / Leertaste / E: sprechen &amp; weiter &nbsp;·&nbsp; Esc: abbrechen
+      <span class="kbd-only">Pfeiltasten / WASD: laufen &nbsp;·&nbsp; Enter / Leertaste / E: sprechen &amp; weiter &nbsp;·&nbsp; Esc: abbrechen</span><span class="touch-only">Steuerkreuz: laufen &nbsp;·&nbsp; A oder Dialog antippen: sprechen &amp; weiter</span>
       <br>
       Angemeldet als <span id="user-name"></span> &nbsp;·&nbsp; <button id="logout-btn" type="button">Abmelden</button>
     </footer>

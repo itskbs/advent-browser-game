@@ -156,3 +156,44 @@ footer button { font: inherit; color: #ffd85a; background: none; border: none; c
 #postcredits.calm .pc-end, #postcredits.calm .pc-hint { animation: none; }
 @keyframes pc-scroll { from { transform: translateY(var(--pc-from)); } to { transform: translateY(var(--pc-to)); } }
 @keyframes pc-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* Touch-Steuerung (src/touch.js, aktiv mit html.touch) */
+.touch-only { display: none; }
+html.touch .touch-only { display: inline; }
+html.touch p.touch-only { display: block; }
+html.touch .kbd-only { display: none; }
+html.touch body { touch-action: manipulation; }
+html.touch #app { padding-bottom: 170px; }
+#touch { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: flex; justify-content: space-between; align-items: flex-end; padding: 12px 18px calc(12px + env(safe-area-inset-bottom)); pointer-events: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+#touch.off { display: none; }
+#touch .dpad, #touch .abtn { pointer-events: auto; touch-action: none; }
+#touch .dpad { position: relative; width: 132px; height: 132px; border-radius: 50%; background: rgba(27, 35, 80, .72); border: 3px solid rgba(255, 255, 255, .55); }
+#touch .dpad i { position: absolute; font-style: normal; font-size: 22px; line-height: 1; color: rgba(255, 255, 255, .8); }
+#touch .dpad .up { top: 8px; left: 50%; transform: translateX(-50%); }
+#touch .dpad .down { bottom: 8px; left: 50%; transform: translateX(-50%); }
+#touch .dpad .left { left: 10px; top: 50%; transform: translateY(-50%); }
+#touch .dpad .right { right: 10px; top: 50%; transform: translateY(-50%); }
+#touch .abtn { width: 84px; height: 84px; border-radius: 50%; font: inherit; font-size: 32px; font-weight: bold; color: #18206a; background: rgba(255, 216, 90, .85); border: 3px solid #fff; margin-bottom: 24px; }
+#touch .abtn.down { background: #fff; transform: scale(.94); }
+
+/* Dialoge auf Touch-Geräten: volle Breite am unteren Bildschirmrand, größere Schrift, scrollbar bei hohen Inhalten */
+html.touch #dialog { position: fixed; left: 6px; right: 6px; bottom: 6px; z-index: 60; max-height: calc(100dvh - 12px); overflow-y: auto; font-size: max(calc(6px * var(--s)), 15px); min-height: 0; padding: 14px 14px 12px; }
+html.touch #speaker { position: static; display: inline-block; margin-bottom: 6px; font-size: 13px; }
+html.touch #toast { font-size: max(calc(5.5px * var(--s)), 13px); }
+html.touch #choices li { padding: 8px 6px; }
+html.touch #answer { font-size: 16px; padding: 8px; } /* 16px verhindert Zoomen beim Fokussieren in iOS */
+html.touch #hint { right: 12px; bottom: 6px; }
+#pad, #actions { display: none; }
+html.touch #pad:not([hidden]) { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 8px; }
+html.touch #actions:not([hidden]) { display: flex; gap: 8px; margin-top: 8px; }
+html.touch #pad button, html.touch #actions button { flex: 1; font: inherit; font-size: 18px; font-weight: bold; padding: 10px 0; color: #fff; background: #2a3a9a; border: 2px solid #ffd85a; border-radius: 4px; }
+html.touch #actions button:last-child { color: #18206a; background: #ffd85a; }
+html.touch #pad button:active, html.touch #actions button:active { filter: brightness(1.3); }
+
+/* Schmale Bildschirme: nichts darf breiter als das Fenster werden, sonst zoomt der Browser heraus */
+html, body { overflow-x: hidden; }
+@media (max-width: 700px) {
+  #layout { flex-direction: column; align-items: center; }
+  #admin-panel { width: 100%; max-width: 330px; }
+  #hud { max-width: 100%; }
+}

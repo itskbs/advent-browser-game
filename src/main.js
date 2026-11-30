@@ -9,6 +9,7 @@ import { fetchMe, login, logout } from './auth.js';
 import { celebrate } from './celebrate.js';
 import { showAdPopup } from './adPopup.js';
 import { showPostCredits } from './postCredits.js';
+import { initTouchControls, isTouch } from './touch.js';
 
 // ---------- Login ----------
 function showLoginScreen() {
@@ -64,6 +65,7 @@ async function boot() {
   const ctx = canvas.getContext('2d');
   const hud = document.getElementById('hud');
   const ui = createUI();
+  const touch = initTouchControls();
   const state = await loadState(() => renderHud());
   const world = buildWorld();
   const bg = buildBackground(world);
@@ -124,7 +126,10 @@ async function boot() {
 
   // ---------- Skalierung ----------
   function resize() {
-    const s = Math.max(1, Math.min(Math.floor((window.innerWidth - 40) / VIEW_W), Math.floor((window.innerHeight - 150) / VIEW_H)));
+    // Auf Touch-Geräten darf der Maßstab krumm sein, damit das Bild auch auf schmalen Handys die Breite nutzt
+    const s = isTouch
+      ? Math.max(1, Math.min(3, (window.innerWidth - 32) / VIEW_W, (window.innerHeight - 110) / VIEW_H))
+      : Math.max(1, Math.min(Math.floor((window.innerWidth - 40) / VIEW_W), Math.floor((window.innerHeight - 150) / VIEW_H)));
     document.documentElement.style.setProperty('--s', s);
   }
   window.addEventListener('resize', resize);
@@ -299,6 +304,7 @@ async function boot() {
       game.cam.y = Math.round(Math.max(0, Math.min(MAP_H * TILE - VIEW_H, p.y - VIEW_H / 2)));
     };
     follow();
+    touch.setActive(!(game.locked || ui.active));
     if (game.locked || ui.active) { interactQueued = false; return; }
 
     let dx = (keys.has('arrowright') || keys.has('d') ? 1 : 0) - (keys.has('arrowleft') || keys.has('a') ? 1 : 0);
