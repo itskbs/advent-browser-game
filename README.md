@@ -42,7 +42,7 @@ Dann die ausgegebene URL (meist `http://localhost:3000`) öffnen.
 ## Checkliste vor dem Start
 
 **Technik**
-- [ ] Alle Änderungen committen, pushen und nach `main` mergen (Vercel deployt von dort).
+- [X] Alle Änderungen committen, pushen und nach `main` mergen (Vercel deployt von dort).
 - [X] In Vercel gesetzt: `DATABASE_URL`, `SESSION_SECRET` (langer Zufallsstring) und `ADMIN_USERNAMES`.
 - [X] **Admin-Konto selbst zuerst anlegen**: Es gibt kein Passwort, die Admin-Rechte hängen nur am Benutzernamen aus `ADMIN_USERNAMES`. Wer sich zuerst mit diesem Namen anmeldet, legt das Geburtsdatum fest. Also einmal selbst einloggen, bevor der Link verschickt wird (ein Geburtsdatum wählen, das niemand errät).
 - [X] Das Produktions-Deployment öffnen, nicht nur `vercel dev`.
@@ -53,9 +53,9 @@ Dann die ausgegebene URL (meist `http://localhost:3000`) öffnen.
 - [X] Vor dem 1. Dezember sind alle Türen zu (Hinweis „Der Advent hat noch nicht begonnen!"). Ab dem 1. Dezember öffnet sich Türchen n am n. Dezember und bleibt danach offen, auch nach dem 24. und im neuen Jahr.
 - [X] `?cheat`, `?date=`, `?solveall` haben bei einem Nicht-Admin-Konto keine Wirkung.
 - [X] Ein Haus lösen: Gewinn-Text, Buchstabe, Zähler im HUD. Haus erneut betreten: kein Einfluss auf Fortschritt.
-- [ ] Falsche Antwort bei einem Rätsel mit `lockOnWrong`: Haus ist bis morgen gesperrt, auch nach Neuladen.
+- [X] Falsche Antwort bei einem Rätsel mit `lockOnWrong`: Haus ist bis morgen gesperrt, auch nach Neuladen.
 - [X] Mit einem Admin-Konto `?solveall`: Lösungswort eingeben, 24. Türchen öffnen, dann Finale, Werbe-Popup und Abspann bis „Thanks for playing." durchlaufen (Ton einmal anhören).
-- [ ] In einem zweiten Browser/Handy testen (Tastatursteuerung, Bildschirmgröße).
+- [X] In einem zweiten Browser/Handy testen (Tastatursteuerung, Bildschirmgröße).
 
 **Inhalt**
 - [X] Persönliche Zeilen in den Häusern 8, 9, 12, 13, 15 und 22 sind Entwürfe: durch eigene Texte ersetzen.
