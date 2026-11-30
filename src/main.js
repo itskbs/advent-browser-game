@@ -8,7 +8,7 @@ import { buildBackground, drawWorld, drawInterior, drawSnow, drawFade } from './
 import { fetchMe, login, logout } from './auth.js';
 import { celebrate } from './celebrate.js';
 import { showAdPopup } from './adPopup.js';
-import { showPostCredits } from './postCredits.js';
+import { showPostCredits, snow } from './postCredits.js';
 import { initTouchControls, isTouch } from './touch.js';
 
 // ---------- Login ----------
@@ -37,13 +37,28 @@ function showLoginScreen() {
 }
 
 // ---------- Intro ----------
+// Wie der Abspann: Nachthimmel mit Schneefall, Titel mit Wellen-Animation, Absätze blenden nacheinander ein.
 function showIntroScreen() {
   const overlay = document.getElementById('intro-overlay');
+  const box = document.getElementById('intro-box');
   const closeBtn = document.getElementById('intro-close');
+  const title = box.querySelector('h1');
+  if (!title.querySelector('span')) {
+    // Wörter bleiben zusammen (nowrap), jeder Buchstabe wippt mit eigener Verzögerung
+    let n = 0;
+    title.innerHTML = title.textContent.split(' ')
+      .map((word) => `<span class="w">${[...word].map((ch) => `<span style="--i:${n++}">${ch}</span>`).join('')}</span>`)
+      .join(' ');
+  }
   overlay.hidden = false;
+  [...box.querySelectorAll('p, button')].filter((el) => el.offsetParent).forEach((el, i) => el.style.setProperty('--n', i));
+  const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  const stopSnow = reduce ? () => {} : snow(document.getElementById('intro-snow'));
+  closeBtn.focus({ preventScroll: true });
   return new Promise((resolve) => {
     closeBtn.addEventListener('click', function onClose() {
       closeBtn.removeEventListener('click', onClose);
+      stopSnow();
       overlay.hidden = true;
       resolve();
     });
