@@ -91,3 +91,68 @@ footer button { font: inherit; color: #ffd85a; background: none; border: none; c
 #intro-box h1 { margin: 0; font-size: 18px; text-align: center; color: #ffd85a; }
 #intro-box p { margin: 0; font-size: 13px; line-height: 1.5; }
 #intro-box button { font: inherit; font-weight: bold; color: #18206a; background: #ffd85a; border: none; border-radius: 3px; padding: 8px; cursor: pointer; margin-top: 4px; }
+
+/* Finale-Animation (src/celebrate.js) */
+#finale { position: fixed; inset: 0; z-index: 1000; background: #080a22; overflow: hidden; display: flex; align-items: center; justify-content: center; animation: finale-flash 1.2s ease-in-out infinite alternate; }
+#finale.calm { animation: none; }
+#finale canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+#finale .finale-text { position: relative; text-align: center; padding: 0 16px; pointer-events: none; }
+#finale .finale-text button { pointer-events: auto; }
+#finale .finale-gift { font-size: clamp(64px, 14vw, 160px); line-height: 1; animation: finale-bounce .9s cubic-bezier(.3, 1.6, .5, 1) infinite alternate; filter: drop-shadow(0 0 24px #ffd85a); }
+#finale h1 { margin: 8px 0; font-size: clamp(28px, 7vw, 84px); letter-spacing: 2px; text-shadow: 0 0 18px rgba(255, 216, 90, .9), 3px 3px 0 #b3202a; }
+#finale h1 span { display: inline-block; color: #ffd85a; animation: finale-wave 1s ease-in-out infinite, finale-hue 3s linear infinite; animation-delay: calc(var(--i) * 70ms), calc(var(--i) * -160ms); }
+#finale p { margin: 0 0 18px; font-size: clamp(14px, 2.2vw, 24px); color: #fff; text-shadow: 0 0 8px #000; }
+#finale button { font: inherit; font-size: 18px; font-weight: bold; color: #18206a; background: #ffd85a; border: 3px solid #fff; border-radius: 6px; padding: 10px 28px; cursor: pointer; box-shadow: 0 0 20px rgba(255, 216, 90, .8); }
+#finale button:disabled { opacity: .35; cursor: default; box-shadow: none; }
+#finale.calm .finale-gift, #finale.calm h1 span { animation: none; }
+@keyframes finale-flash { from { background: #080a22; } to { background: #2a0f3a; } }
+@keyframes finale-bounce { from { transform: translateY(0) scale(1) rotate(-6deg); } to { transform: translateY(-24px) scale(1.15) rotate(6deg); } }
+@keyframes finale-wave { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-16px) rotate(-6deg) scale(1.15); } }
+@keyframes finale-hue { from { filter: hue-rotate(0deg); } to { filter: hue-rotate(360deg); } }
+.finale-shake { animation: finale-shake .16s linear 10; }
+@keyframes finale-shake { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(-8px, 5px) rotate(-.6deg); } 50% { transform: translate(7px, -6px) rotate(.6deg); } 75% { transform: translate(-5px, -4px); } }
+
+/* Scherz-Werbepopup (src/adPopup.js) */
+#ad-popup { position: fixed; inset: 0; z-index: 1100; background: rgba(0, 0, 0, .6); display: flex; align-items: center; justify-content: center; padding: 12px; animation: ad-strobe 1s steps(1) infinite; }
+#ad-popup.calm, #ad-popup.calm * { animation: none !important; }
+#ad-popup .ad-window { width: min(94vw, 420px); background: #c0c0c0; border: 4px outset #fff; box-shadow: 0 0 0 3px #000, 0 0 40px 10px rgba(255, 0, 120, .8); animation: ad-wobble .3s ease-in-out infinite alternate; }
+#ad-popup .ad-bar { display: flex; justify-content: space-between; align-items: center; padding: 3px 6px; background: linear-gradient(90deg, #000080, #1084d0); color: #fff; font-weight: bold; font-size: 13px; }
+#ad-popup .ad-x { font: inherit; font-size: 12px; width: 22px; height: 20px; padding: 0; background: #c0c0c0; border: 2px outset #fff; cursor: pointer; transition: transform .15s; }
+#ad-popup .ad-body { padding: 14px; text-align: center; background: repeating-linear-gradient(45deg, #fff200, #fff200 14px, #ff2d95 14px, #ff2d95 28px); color: #000; }
+#ad-popup .ad-body > * { position: relative; }
+#ad-popup .ad-slogan { display: inline-block; margin-bottom: 6px; padding: 2px 10px; background: #000; color: #0f0; font-weight: bold; font-size: 14px; animation: ad-blink .5s steps(1) infinite; }
+#ad-popup h2 { margin: 6px 0; padding: 4px 8px; background: #fff; border: 3px solid #000; font-size: clamp(24px, 6vw, 34px); color: #d00000; text-shadow: 2px 2px 0 #fff, 4px 4px 0 #000; animation: ad-pulse .5s ease-in-out infinite alternate; }
+#ad-popup .ad-price { font-size: 30px; font-weight: bold; background: #fff; border: 3px dashed #d00000; margin: 8px 0; padding: 4px; }
+#ad-popup .ad-price s { color: #777; font-size: 20px; }
+#ad-popup .ad-price b { color: #d00000; animation: ad-blink .6s steps(1) infinite; }
+#ad-popup .ad-timer { display: inline-block; padding: 2px 8px; background: #fff; font-weight: bold; margin-bottom: 10px; }
+#ad-popup .ad-buy { display: block; width: 100%; font: inherit; font-size: 22px; font-weight: bold; color: #fff; background: #d00000; border: 4px outset #ff8080; padding: 12px; cursor: pointer; animation: ad-pulse .4s ease-in-out infinite alternate; }
+#ad-popup .ad-buy:hover { background: #ff1a1a; }
+#ad-popup .ad-no { display: block; margin: 10px auto 0; font: inherit; font-size: 11px; color: #333; background: none; border: none; text-decoration: underline; cursor: pointer; }
+#ad-popup .ad-small { margin-top: 6px; padding: 1px 6px; display: inline-block; background: #fff; font-size: 10px; color: #222; }
+@keyframes ad-strobe { 0%, 100% { background: rgba(0, 0, 0, .6); } 50% { background: rgba(80, 0, 60, .75); } }
+@keyframes ad-blink { 50% { visibility: hidden; } }
+@keyframes ad-pulse { from { transform: scale(1) rotate(-1deg); } to { transform: scale(1.08) rotate(1deg); } }
+@keyframes ad-wobble { from { transform: rotate(-1.2deg) translateX(-3px); } to { transform: rotate(1.2deg) translateX(3px); } }
+
+/* Abspann (src/postCredits.js) */
+#postcredits { position: fixed; inset: 0; z-index: 1200; background: radial-gradient(ellipse at 50% 120%, #1c3a5e 0%, #0a1128 55%, #04060f 100%); color: #e8ecff; overflow: hidden; text-align: center; }
+#postcredits canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#postcredits .pc-scroll { position: absolute; inset: 0; overflow: hidden; }
+#postcredits .pc-scroll.manual { overflow-y: auto; }
+#postcredits .pc-content { position: relative; padding: 0 16px 60px; max-width: 640px; margin: 0 auto; transform: translateY(var(--pc-from, 0)); }
+#postcredits .pc-scroll.manual .pc-content { transform: none; padding-top: 40px; }
+#postcredits h1 { margin: 0 0 8px; font-size: clamp(30px, 6vw, 56px); color: #ffd85a; text-shadow: 0 0 18px rgba(255, 216, 90, .6); }
+#postcredits .pc-sub { font-size: 18px; color: #9fb4e8; margin-bottom: 70px; }
+#postcredits .pc-role { margin: 54px 0 14px; font-size: 14px; letter-spacing: 3px; text-transform: uppercase; color: #8b97d6; }
+#postcredits .pc-line { font-size: 22px; line-height: 1.7; }
+#postcredits .pc-small { margin-top: 6px; font-size: 13px; color: #9fb4e8; }
+#postcredits .pc-gap { margin-top: 90px; font-style: italic; }
+#postcredits .pc-skip { margin-top: 40px; font: inherit; font-size: 16px; font-weight: bold; color: #18206a; background: #ffd85a; border: none; border-radius: 4px; padding: 8px 24px; cursor: pointer; }
+#postcredits .pc-end { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; animation: pc-fade 2.5s ease-out both; cursor: pointer; }
+#postcredits .pc-end[hidden] { display: none; }
+#postcredits .pc-thanks { font-size: clamp(30px, 7vw, 64px); font-weight: bold; color: #fff; text-shadow: 0 0 24px rgba(255, 216, 90, .9), 0 0 6px #ffd85a; }
+#postcredits .pc-hint { font-size: 14px; color: #8b97d6; animation: pc-fade 1s ease-out 3s both; }
+#postcredits.calm .pc-end, #postcredits.calm .pc-hint { animation: none; }
+@keyframes pc-scroll { from { transform: translateY(var(--pc-from)); } to { transform: translateY(var(--pc-to)); } }
+@keyframes pc-fade { from { opacity: 0; } to { opacity: 1; } }
