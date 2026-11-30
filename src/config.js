@@ -40,12 +40,15 @@ export function applyAdmin(isAdmin) {
   NOW = isAdmin ? parseNow(params) : new Date();
 }
 
-const inDecember = (day) => NOW.getMonth() === 11 && NOW.getDate() >= day;
+// Jahr des Kalenders. Ab dem 1. Dezember dieses Jahres öffnet sich Türchen n am n. Dezember,
+// und alles bleibt danach (auch im Januar und später) geöffnet.
+export const YEAR = 2026;
+const reached = (day) => NOW >= new Date(YEAR, 11, day);
 
 // Einzeln freigeschaltete Häuser über das Admin-Panel, unabhängig von CHEAT/Datum.
 const FORCE_UNLOCKED = new Set();
 export function unlockDay(day) { FORCE_UNLOCKED.add(day); }
 export function setCheat(v) { CHEAT = v; }
 
-export const isUnlocked = (day) => CHEAT || FORCE_UNLOCKED.has(day) || inDecember(day);
-export const giftUnlocked = () => CHEAT || inDecember(24);
+export const isUnlocked = (day) => CHEAT || FORCE_UNLOCKED.has(day) || reached(day);
+export const giftUnlocked = () => CHEAT || reached(24);
