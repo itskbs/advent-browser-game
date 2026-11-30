@@ -8,6 +8,7 @@ export function createUI() {
   const $ = (id) => document.getElementById(id);
   const dlg = $('dialog'), speakerEl = $('speaker'), textEl = $('text'), letterEl = $('letter');
   const choicesEl = $('choices'), answerEl = $('answer'), boardEl = $('board'), hintEl = $('hint'), toastEl = $('toast');
+  const padEl = $('pad'), actionsEl = $('actions');
 
   let mode = null;      // null | 'say' | 'choose' | 'ask' | 'sudoku' | 'chess'
   let typed = false;    // Text ist fertig getippt
@@ -16,6 +17,20 @@ export function createUI() {
   let sudokuState = null;   // { puzzle, solution-unabhängig, values, size, box, sel }
   let chessState = null;    // { board, legal, selected }
   let chessPickResolve = null;
+
+  // Touch-Hilfen (per CSS nur auf Touch-Geräten sichtbar): Tasten im Dialog, die wie Tastendrücke wirken
+  const fakeKey = (key) => ({ key, repeat: false, preventDefault() {} });
+  function setActions(list) {
+    actionsEl.replaceChildren(...list.map(([label, key]) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = label;
+      b.addEventListener('click', () => handleKey(fakeKey(key)));
+      return b;
+    }));
+    actionsEl.hidden = false;
+  }
+  // Zellgröße so wählen, dass das Raster in schmale Fenster passt
+  const fitCell = (cap, n) => Math.max(20, Math.min(cap, Math.floor((window.innerWidth - 40) / n)));
 
   function finishTyping() {
     clearInterval(typing); typing = null;
@@ -30,6 +45,7 @@ export function createUI() {
     letterEl.hidden = !letter; letterEl.textContent = letter || '';
     choicesEl.hidden = true; answerEl.hidden = true; hintEl.hidden = true;
     boardEl.hidden = true; boardEl.replaceChildren(); // zombie cells would keep stale click listeners alive
+    padEl.hidden = true; padEl.replaceChildren(); actionsEl.hidden = true; actionsEl.replaceChildren();
     typed = false; full = text; onTyped = after;
     textEl.textContent = '';
     let n = 0;
@@ -71,7 +87,7 @@ export function createUI() {
     const { puzzle, values, size, box, sel: cur } = sudokuState;
     boardEl.className = 'sudoku-board';
     boardEl.style.setProperty('--size', size);
-    boardEl.style.setProperty('--cell', (size <= 4 ? 56 : 32) + 'px');
+    boardEl.style.setProperty('--cell', fitCell(size <= 4 ? 56 : 32, size) + 'px');
     boardEl.replaceChildren();
     for (let r = 0; r < size; r++) {
       for (let c = 0; c < size; c++) {
@@ -91,13 +107,31 @@ export function createUI() {
     }
   }
 
+  function sudokuSet(d) {
+    const st = sudokuState;
+    if (!st?.sel) return;
+    if (d === 0 || d <= st.size) { st.values[st.sel[0]][st.sel[1]] = d; renderSudoku(); }
+  }
+
+  function buildPad() {
+    const { size } = sudokuState;
+    padEl.replaceChildren(...[...Array(size).keys()].map((i) => i + 1).concat(0).map((d) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = d ? String(d) : '⌫';
+      b.addEventListener('click', () => sudokuSet(d));
+      return b;
+    }));
+    padEl.hidden = false;
+    setActions([['Abbrechen', 'Escape'], ['Prüfen', 'Enter']]);
+  }
+
   // --- Chess-Board ---
   function renderChess() {
     const st = chessState;
     if (!st) return;
     const { board, legal, selected } = st;
     boardEl.className = 'chess-board';
-    boardEl.style.setProperty('--cell', '42px');
+    boardEl.style.setProperty('--cell', fitCell(42, 8) + 'px');
     boardEl.replaceChildren();
     for (let r = 0; r < 8; r++) {
       for (let c = 0; c < 8; c++) {
@@ -143,17 +177,17 @@ export function createUI() {
       else if (k === 'ArrowDown' || k === 's' || k === 'S') { e.preventDefault(); if (st.sel) { const n = sudokuStep(st.sel[0], st.sel[1], 1, 0); if (n) { st.sel = n; renderSudoku(); } } }
       else if (k === 'ArrowLeft' || k === 'a' || k === 'A') { e.preventDefault(); if (st.sel) { const n = sudokuStep(st.sel[0], st.sel[1], 0, -1); if (n) { st.sel = n; renderSudoku(); } } }
       else if (k === 'ArrowRight' || k === 'd' || k === 'D') { e.preventDefault(); if (st.sel) { const n = sudokuStep(st.sel[0], st.sel[1], 0, 1); if (n) { st.sel = n; renderSudoku(); } } }
-      else if (/^[0-9]$/.test(k) && st.sel) {
-        e.preventDefault();
-        const d = +k;
-        if (d === 0 || d <= st.size) { st.values[st.sel[0]][st.sel[1]] = d; renderSudoku(); }
-      } else if ((k === 'Backspace' || k === 'Delete') && st.sel) {
+      else if (/^[0-9]$/.test(k) && st.sel) { e.preventDefault(); sudokuSet(+k); }
+      else if ((k === 'Backspace' || k === 'Delete') && st.sel) {
         e.preventDefault(); st.values[st.sel[0]][st.sel[1]] = 0; renderSudoku();
       }
     } else if (mode === 'chess') {
       if (k === 'Escape' && chessPickResolve) { e.preventDefault(); const res = chessPickResolve; chessPickResolve = null; res(null); }
     }
   }
+
+  // Antippen des Dialogs entspricht Enter (Text überspringen / weiter)
+  dlg.addEventListener('click', () => { if (mode === 'say' || (mode && !typed)) handleKey(fakeKey('Enter')); });
 
   return {
     get active() { return mode !== null; },
@@ -178,7 +212,7 @@ export function createUI() {
     ask(speaker, text) {
       return new Promise((res) => {
         mode = 'ask'; resolveFn = res;
-        open(speaker, text, null, () => { answerEl.hidden = false; answerEl.value = ''; answerEl.focus(); });
+        open(speaker, text, null, () => { answerEl.hidden = false; answerEl.value = ''; answerEl.focus(); setActions([['Abbrechen', 'Escape'], ['OK', 'Enter']]); });
       });
     },
 
@@ -196,7 +230,7 @@ export function createUI() {
           puzzle, size, box, sel: firstBlank,
           values: values ? values.map((row) => row.slice()) : puzzle.map((row) => row.map(() => 0)),
         };
-        open(speaker, text, null, () => { boardEl.hidden = false; renderSudoku(); });
+        open(speaker, text, null, () => { boardEl.hidden = false; renderSudoku(); buildPad(); });
       });
     },
 
@@ -209,6 +243,7 @@ export function createUI() {
         mode = 'chess';
         open(speaker, text, null, () => {
           boardEl.hidden = false;
+          setActions([['Abbrechen', 'Escape']]);
           res({
             render(board, legalSquares = [], selected = null) {
               chessState = { board, legal: new Set(legalSquares.map(([r, c]) => r * 8 + c)), selected };
