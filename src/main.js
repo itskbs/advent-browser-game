@@ -6,6 +6,9 @@ import { createUI } from './ui.js';
 import { runHouse } from './quizzes/index.js';
 import { buildBackground, drawWorld, drawInterior, drawSnow, drawFade } from './render.js';
 import { fetchMe, login, logout } from './auth.js';
+import { celebrate } from './celebrate.js';
+import { showAdPopup } from './adPopup.js';
+import { showPostCredits } from './postCredits.js';
 
 // ---------- Login ----------
 function showLoginScreen() {
@@ -101,6 +104,9 @@ async function boot() {
       setCheat(true);
       renderHud();
     });
+    document.getElementById('admin-celebrate').addEventListener('click', () => celebrate());
+    document.getElementById('admin-ad').addEventListener('click', () => showAdPopup());
+    document.getElementById('admin-credits').addEventListener('click', () => showPostCredits({ npcNames: HOUSES.map((h) => h.npc.name) }));
     document.getElementById('admin-solve-all').addEventListener('click', () => {
       for (const h of HOUSES) if (!state.solved[h.day]) state.solve(h.day);
     });
@@ -233,7 +239,12 @@ async function boot() {
           if (a === null) break;
           if (a.toUpperCase().replace(/[^A-ZÄÖÜ!]/g, '') === SOLUTION) {
             state.openGift();
-            for (const line of GIFT.win) await ui.say(who, line);
+            const [opening, ...rest] = GIFT.win;
+            await ui.say(who, opening);
+            await celebrate();
+            for (const line of rest) await ui.say(who, line);
+            await showAdPopup();
+            await showPostCredits({ npcNames: HOUSES.map((h) => h.npc.name) });
             break;
           }
           await ui.say(who, 'Das Schloss rührt sich nicht. Das ist nicht das richtige Wort.');

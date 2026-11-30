@@ -108,7 +108,7 @@ const REAL = {
     npcName: 'Kevins Philippinische Tante',
     story: [
       'Hi Joshua, kumusta ka? Kevin hatte mich gefragt, welche Farbe die Mütze von Kevins Opa hat.',
-      'Kannst du kurz vorbei schauen und nachgucken? Kevins Opa sitzt gerne auf der Terrasse (6°44\'56.9"N 125°22\'04.3"E).',
+      'Kannst du kurz vorbei schauen und nachgucken? Kevins Opa sitzt gerne auf der Terrasse. Hier ist die Adresse: (6°44\'56.9"N 125°22\'04.3"E)',
     ],
     question: 'Welche Farbe hat die Mütze von Kevins Opa?',
     accept: ['rot', 'red'],
@@ -140,6 +140,11 @@ const REAL = {
   },
   8: {
     type: 'sudoku',
+    npcName: 'Kota Morinishi',
+    story: [
+      'Konnichiwa, Joshua! Kevin hat mir erzählt, dass du Zahlenrätsel magst, solange sie nicht aus durchnummerierten Umzugskartons bestehen.',
+      'Sudoku kommt übrigens aus Japan, da fühle ich mich quasi zuständig. Zeig mir, dass du genauso ruhig bleibst wie ein Japaner im Berufsverkehr!',
+    ],
     question: 'Ein etwas kniffligeres Sudoku: Jede Zahl von 1 bis 9 darf in jeder Zeile, Spalte und jedem 3x3-Block nur einmal vorkommen.',
     puzzle: [
       [5, 0, 4, 6, 7, 8, 0, 1, 2],
@@ -167,6 +172,10 @@ const REAL = {
   9: {
     type: 'chess',
     npcName: 'Fobby Bisher',
+    story: [
+      'Joshua! Kevin hat mich gewarnt: Du spielst Schach wie andere Leute Möbel schleppen, nämlich mit Gurten, System und einer gewissen Verachtung für den Aufzug.',
+      'Ich habe hier eine Stellung, bei der selbst mein Namensvetter Bobby ins Schwitzen käme. Mal sehen, ob du einen kühlen Kopf behältst.',
+    ],
     question: 'Ein richtig kniffliges Schachrätsel: Finde die drei besten Züge!',
     moves: 3,
     board: [
@@ -206,11 +215,11 @@ const REAL = {
     type: 'code',
     npcName: 'Klaus Code',
     story: [
-      'Schön, dass du da bist! Fast hätte ich den 12. Dezember verschlafen. Wo war ich stehen geblieben?',
-      'Aber genug geplaudert. Ich habe eine Frage an dich!',
+      'Moin Joshua! Kevin hat mir verraten, dass du Geheimbotschaften liebst, solange sie nicht im WLAN-Passwort-Zettel von Kronshausen stehen.',
+      'Ich habe dir eine Nachricht hinterlassen, aber ich war vorsichtig und habe sie verschlüsselt. Mit einem Verfahren, das schon Cäsar benutzt haben könnte.',
     ],
-    question: 'Der Hinweis wurde verschlüsselt. Entschlüssle: JRE QNF YVRFG VFG OYBQ',
-    accept: ['wer das liest ist bloed', 'wer das liest ist blöd'],
+    question: 'Der Hinweis wurde mit ROT13 verschlüsselt. Entschlüssle: JRE QNF YVRFG VFG OYBRQ',
+    accept: ['wer das liest ist bloed', 'wer das liest ist blöd', 'wer das liest ist blod'],
   },
   13: {
     type: 'sudoku',
@@ -334,7 +343,7 @@ const REAL = {
       'Hola! Du bist doch einer von den Trotteln, den ich damals am Ballermann abgezogen habe und unnötige Dinge verkauft habe.',
       'Man, ihr wart so betrunken und habt wirklich jeden Mist gekauft.',
     ],
-    question: 'Weißt du noch, was das alles war?',
+    question: 'Weißt du noch, was das alles war? (Tipp: Es gibt zwei richtige Antworten, eine reicht.)',
     accept: ['buckethat', 'buckethats', 'bucket hat', 'bucket hats', 'eimerhut', 'sonnenbrille', 'sonnenbrillen'],
   },
   22: {
@@ -380,6 +389,7 @@ const REAL = {
     ],
     question: 'Gesucht ist ein Sponsor eines Events. Aber welches Event und welcher Sponsor?',
     accept: ['chrono24', 'chrono 24'],
+    hints: [{ after: 5, text: 'Falls du es noch nicht wusstest: Es geht um die Ostsee!' }],
     win: 'Richtig! Du hast fast alle Rätsel gelöst. Jetzt fehlt nur noch das letzte Türchen. Trotzdem ein guter Zeitpunkt sich selbst mal etwas zeitloses zu gönnen!',
     openUrl: 'https://chrono24.com',
   },
@@ -423,12 +433,16 @@ export const GIFT = {
   ask: 'Du hast alle Buchstaben gesammelt – aber ganz durcheinander! Ordne sie neu, um das Lösungswort zu bilden.',
   win: [
     'Klick! Das Schloss springt auf, die Türflügel schwingen auseinander und warmes Licht strömt heraus.',
-    'FROHE WEIHNACHTEN! Hier wartet später dein Geschenk. (Platzhalter)',
+    'FROHE WEIHNACHTEN! Du darfst deine Weihnachtstüte nun öffnen! Du hast es dir verdient!',
   ],
   replay: 'Das große Türchen steht weit offen. Frohe Weihnachten!',
 };
 
-export const EGGS = [
+// Alle Eastereggs sind definiert, aber nur die Ids in ENABLED_EGGS sind im Spiel sichtbar und zählen in der HUD-Anzeige.
+// Ein neues Easteregg freischalten: seine Id hier eintragen (z. B. 'grave') und deployen.
+export const ENABLED_EGGS = [];
+
+const EGG_DEFS = [
   { id: 'grave', kind: 'grave', tx: 3, ty: 20, text: ['Hier ruht der letzte Keks.', 'Er wurde um 3:00 Uhr nachts gegessen. Du weißt schon, von wem.'] },
   { id: 'snowman', kind: 'snowman', tx: 40, ty: 14, text: ['Der Schneemann flüstert:', '„Ich bin nicht dick. Ich habe nur Winterspeck!“'] },
   { id: 'bush', kind: 'bush', tx: 2, ty: 30, text: ['Der Busch raschelt verdächtig …', 'Ein Wichtel springt heraus, ruft „Buh!“ und rennt davon.'] },
@@ -436,3 +450,5 @@ export const EGGS = [
   { id: 'koyer', kind: 'koyer', tx: 17, ty: 4, text: ['Ein bronzener Deicharbeiter steht hier, Spaten in der Hand.', 'Eine Tafel verrät: „Dem Koyer, der mit kalten Händen warme Wohnungen baute.“'] },
   { id: 'manhole', kind: 'manhole', tx: 53, ty: 29, text: ['Jemand kniet über dem Gullydeckel und lauscht hinein.', '„Ich höre Glöckchen … und jemanden, der ,ho ho ho` nuschelt!“'] },
 ];
+
+export const EGGS = EGG_DEFS.filter((e) => ENABLED_EGGS.includes(e.id));
