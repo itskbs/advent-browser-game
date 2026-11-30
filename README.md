@@ -43,24 +43,24 @@ Dann die ausgegebene URL (meist `http://localhost:3000`) öffnen.
 
 **Technik**
 - [ ] Alle Änderungen committen, pushen und nach `main` mergen (Vercel deployt von dort).
-- [ ] In Vercel gesetzt: `DATABASE_URL`, `SESSION_SECRET` (langer Zufallsstring) und `ADMIN_USERNAMES`.
-- [ ] **Admin-Konto selbst zuerst anlegen**: Es gibt kein Passwort, die Admin-Rechte hängen nur am Benutzernamen aus `ADMIN_USERNAMES`. Wer sich zuerst mit diesem Namen anmeldet, legt das Geburtsdatum fest. Also einmal selbst einloggen, bevor der Link verschickt wird (ein Geburtsdatum wählen, das niemand errät).
-- [ ] Das Produktions-Deployment öffnen, nicht nur `vercel dev`.
+- [X] In Vercel gesetzt: `DATABASE_URL`, `SESSION_SECRET` (langer Zufallsstring) und `ADMIN_USERNAMES`.
+- [X] **Admin-Konto selbst zuerst anlegen**: Es gibt kein Passwort, die Admin-Rechte hängen nur am Benutzernamen aus `ADMIN_USERNAMES`. Wer sich zuerst mit diesem Namen anmeldet, legt das Geburtsdatum fest. Also einmal selbst einloggen, bevor der Link verschickt wird (ein Geburtsdatum wählen, das niemand errät).
+- [X] Das Produktions-Deployment öffnen, nicht nur `vercel dev`.
 
 **Kompletter Testlauf mit einem frischen Nicht-Admin-Konto** (so sieht Joshua das Spiel)
-- [ ] Anmelden: Intro erscheint nur beim ersten Login, Abmelden und erneutes Anmelden zeigt es nicht mehr.
-- [ ] Fortschritt bleibt nach Neuladen und auf einem zweiten Gerät erhalten.
-- [ ] Vor dem 1. Dezember sind alle Türen zu (Hinweis „Der Advent hat noch nicht begonnen!"). Ab dem 1. Dezember öffnet sich Türchen n am n. Dezember und bleibt danach offen, auch nach dem 24. und im neuen Jahr.
-- [ ] `?cheat`, `?date=`, `?solveall` haben bei einem Nicht-Admin-Konto keine Wirkung.
-- [ ] Ein Haus lösen: Gewinn-Text, Buchstabe, Zähler im HUD. Haus erneut betreten: kein Einfluss auf Fortschritt.
+- [X] Anmelden: Intro erscheint nur beim ersten Login, Abmelden und erneutes Anmelden zeigt es nicht mehr.
+- [X] Fortschritt bleibt nach Neuladen und auf einem zweiten Gerät erhalten.
+- [X] Vor dem 1. Dezember sind alle Türen zu (Hinweis „Der Advent hat noch nicht begonnen!"). Ab dem 1. Dezember öffnet sich Türchen n am n. Dezember und bleibt danach offen, auch nach dem 24. und im neuen Jahr.
+- [X] `?cheat`, `?date=`, `?solveall` haben bei einem Nicht-Admin-Konto keine Wirkung.
+- [X] Ein Haus lösen: Gewinn-Text, Buchstabe, Zähler im HUD. Haus erneut betreten: kein Einfluss auf Fortschritt.
 - [ ] Falsche Antwort bei einem Rätsel mit `lockOnWrong`: Haus ist bis morgen gesperrt, auch nach Neuladen.
-- [ ] Mit einem Admin-Konto `?solveall`: Lösungswort eingeben, 24. Türchen öffnen, dann Finale, Werbe-Popup und Abspann bis „Thanks for playing." durchlaufen (Ton einmal anhören).
+- [X] Mit einem Admin-Konto `?solveall`: Lösungswort eingeben, 24. Türchen öffnen, dann Finale, Werbe-Popup und Abspann bis „Thanks for playing." durchlaufen (Ton einmal anhören).
 - [ ] In einem zweiten Browser/Handy testen (Tastatursteuerung, Bildschirmgröße).
 
 **Inhalt**
-- [ ] Persönliche Zeilen in den Häusern 8, 9, 12, 13, 15 und 22 sind Entwürfe: durch eigene Texte ersetzen.
-- [ ] Haus 11: akzeptierte Antwort (Strohhalm/Strohhalme) bestätigen.
-- [ ] Easter Eggs sind aus: `ENABLED_EGGS` in `src/content.js` nach und nach füllen (`grave`, `snowman`, `bush`, `angler`, `koyer`, `manhole`).
+- [X] Persönliche Zeilen in den Häusern 8, 9, 12, 13, 15 und 22 sind Entwürfe: durch eigene Texte ersetzen.
+- [X] Haus 11: akzeptierte Antwort (Strohhalm/Strohhalme) bestätigen.
+- [X] Easter Eggs sind aus: `ENABLED_EGGS` in `src/content.js` nach und nach füllen (`grave`, `snowman`, `bush`, `angler`, `koyer`, `manhole`).
 
 **Bekannte Grenzen**
 - Datum und Hinweiszähler laufen über die Geräteuhr bzw. `localStorage`: wer die Uhr ändert, umgeht die Sperren.
