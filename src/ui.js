@@ -32,9 +32,22 @@ export function createUI() {
   // Zellgröße so wählen, dass das Raster in schmale Fenster passt
   const fitCell = (cap, n) => Math.max(20, Math.min(cap, Math.floor((window.innerWidth - 40) / n)));
 
+  // Fertigen Text setzen; https-Links werden anklickbar (öffnen im neuen Tab, ohne den Dialog weiterzuschalten)
+  function setFinalText(str) {
+    const parts = str.split(/(https?:\/\/\S+)/);
+    if (parts.length === 1) { textEl.textContent = str; return; }
+    textEl.replaceChildren(...parts.map((s, i) => {
+      if (i % 2 === 0) return document.createTextNode(s);
+      const a = document.createElement('a');
+      a.href = s; a.textContent = s; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      a.addEventListener('click', (e) => e.stopPropagation());
+      return a;
+    }));
+  }
+
   function finishTyping() {
     clearInterval(typing); typing = null;
-    textEl.textContent = full;
+    setFinalText(full);
     typed = true;
     const f = onTyped; onTyped = null; f?.();
   }

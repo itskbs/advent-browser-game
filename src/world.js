@@ -126,7 +126,7 @@ export function buildWorld() {
   doors.set(`${GIFT_HOUSE.door.x},${GIFT_HOUSE.door.y}`, { type: 'gift' });
 
   // Objekte (Easter Eggs) blockieren ihr Feld
-  const objects = EGGS.map((e) => ({ ...e }));
+  const objects = EGGS.filter((e) => !e.day).map((e) => ({ ...e }));
   for (const o of objects) { tiles[o.ty][o.tx] = tiles[o.ty][o.tx] === T.PATH ? T.PATH : T.GRASS; solid[o.ty][o.tx] = true; }
 
   for (let y = 0; y < MAP_H; y++) for (let x = 0; x < MAP_W; x++) {

@@ -1,4 +1,5 @@
 import { TILE, VIEW_W, VIEW_H, isUnlocked, giftUnlocked } from './config.js';
+import { roomEggs } from './content.js';
 import { MAP_W, MAP_H, T, GIFT_HOUSE, SPORTS_FIELD, SCHOOL, KINDERGARTEN, PLAYGROUND, ROOM, DECOR_SOLID } from './world.js';
 
 const rect = (ctx, c, x, y, w, h) => { ctx.fillStyle = c; ctx.fillRect(x, y, w, h); };
@@ -461,6 +462,7 @@ export function drawInterior(ctx, game, t) {
     for (const [tx, ty, stack, tilt] of spots) items.push({ y: ty * TILE + TILE - 1, draw: () => drawCarton(ctx, tx, ty, stack, tilt) });
   }
   items.push({ y: ROOM.npc.y * TILE + TILE, draw: () => drawChar(ctx, ROOM.npc.x * TILE + 8, ROOM.npc.y * TILE + 15, 'down', 0, game.house.npc.pal) });
+  for (const e of roomEggs(house.day)) items.push({ y: e.ty * TILE + TILE, draw: () => drawChar(ctx, e.tx * TILE + 8, e.ty * TILE + 15, 'down', 0, e.npc.pal) });
   items.push({ y: p.y, draw: () => drawChar(ctx, p.x, p.y, p.dir, p.moving ? [0, 1, 0, 3][Math.floor(t / 130) % 4] : 0, PLAYER_PAL) });
   items.sort((a, b) => a.y - b.y).forEach((i) => i.draw());
   ctx.restore();
