@@ -447,9 +447,23 @@ export const GIFT = {
 
 // Alle Eastereggs sind definiert, aber nur die Ids in ENABLED_EGGS sind im Spiel sichtbar und zählen in der HUD-Anzeige.
 // Ein neues Easteregg freischalten: seine Id hier eintragen (z. B. 'grave') und deployen.
-export const ENABLED_EGGS = [];
+export const ENABLED_EGGS = ['kunde'];
 
+const JOSHUA = 'Joshua';
 const EGG_DEFS = [
+  // Eastereggs mit `day` stehen als zweite Person im Innenraum dieses Hauses (Feld tx/ty im Raum) statt auf der Dorfkarte.
+  // lines: [Sprecher, Text]; in Texten werden Links (https://…) im Dialog anklickbar.
+  {
+    id: 'kunde', kind: 'npc', day: 2, tx: 8, ty: 2,
+    npc: { name: 'Spätikunde um 03 Uhr morgens', pal: { tunic: '#37474f', hat: '#212121', skin: '#e0b088', beard: false } },
+    lines: [
+      ['npc', 'Oh hallo, was für ein leckeres Eis!'],
+      [JOSHUA, 'Und was kaufst du schönes? Ah, Fluppen und eine Jacky Coke?'],
+      ['npc', 'Ja, das trinke ich abends immer gerne.'],
+      [JOSHUA, 'Bist du denn überhaupt schon volljährig?'],
+      ['npc', 'Öh, jaaa. Ich merk mir mein Alter immer so: https://www.youtube.com/shorts/Mvppyf2iZrY'],
+    ],
+  },
   { id: 'grave', kind: 'grave', tx: 3, ty: 20, text: ['Hier ruht der letzte Keks.', 'Er wurde um 3:00 Uhr nachts gegessen. Du weißt schon, von wem.'] },
   { id: 'snowman', kind: 'snowman', tx: 40, ty: 14, text: ['Der Schneemann flüstert:', '„Ich bin nicht dick. Ich habe nur Winterspeck!“'] },
   { id: 'bush', kind: 'bush', tx: 2, ty: 30, text: ['Der Busch raschelt verdächtig …', 'Ein Wichtel springt heraus, ruft „Buh!“ und rennt davon.'] },
@@ -459,3 +473,4 @@ const EGG_DEFS = [
 ];
 
 export const EGGS = EGG_DEFS.filter((e) => ENABLED_EGGS.includes(e.id));
+export const roomEggs = (day) => EGGS.filter((e) => e.day === day);

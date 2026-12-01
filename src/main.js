@@ -1,6 +1,6 @@
 import { TILE, VIEW_W, VIEW_H, DAYS, SOLUTION, SOLUTION_WORDS, CHEAT, SOLVE_ALL, NOW, isUnlocked, giftUnlocked, applyAdmin, setCheat, unlockDay } from './config.js';
 import { buildWorld, ROOM, MAP_W, MAP_H, DECOR_SOLID } from './world.js';
-import { HOUSES, GIFT, EGGS } from './content.js';
+import { HOUSES, GIFT, EGGS, roomEggs } from './content.js';
 import { loadState } from './state.js';
 import { createUI } from './ui.js';
 import { runHouse } from './quizzes/index.js';
@@ -168,7 +168,8 @@ async function boot() {
   function blocked(tx, ty) {
     if (game.scene === 'interior') {
       if (tx < 0 || ty < 0 || tx >= ROOM.w || ty >= ROOM.h) return true;
-      return ROOM.solid[ty][tx] || !!DECOR_SOLID[game.house?.decor]?.some(([x, y]) => x === tx && y === ty);
+      return ROOM.solid[ty][tx] || !!DECOR_SOLID[game.house?.decor]?.some(([x, y]) => x === tx && y === ty)
+        || roomEggs(game.house?.day).some((e) => e.tx === tx && e.ty === ty);
     }
     if (tx < 0 || ty < 0 || tx >= MAP_W || ty >= MAP_H) return true;
     if (world.solid[ty][tx]) return true;
@@ -277,7 +278,8 @@ async function boot() {
 
   async function examine(obj) {
     await flow(async () => {
-      for (const line of obj.text) await ui.say('', line);
+      if (obj.lines) for (const [who, text] of obj.lines) await ui.say(who === 'npc' ? obj.npc.name : who, text);
+      else for (const line of obj.text) await ui.say('', line);
       if (!state.eggs[obj.id]) {
         state.findEgg(obj.id);
         ui.toast(`Easteregg gefunden! (${EGGS.filter((e) => state.eggs[e.id]).length}/${EGGS.length})`);
@@ -288,9 +290,13 @@ async function boot() {
   function interact() {
     const p = game.player;
     if (game.scene === 'interior') {
-      const nx = ROOM.npc.x * TILE + 8, ny = ROOM.npc.y * TILE + 8;
       const [dx, dy] = DIRS[p.dir];
-      if (Math.hypot(p.x + dx * 10 - nx, p.y - 3 + dy * 10 - ny) < 14) flow(() => runHouse(ui, game.house, state));
+      const near = (tx, ty) => Math.hypot(p.x + dx * 10 - (tx * TILE + 8), p.y - 3 + dy * 10 - (ty * TILE + 8)) < 14;
+      if (near(ROOM.npc.x, ROOM.npc.y)) flow(() => runHouse(ui, game.house, state));
+      else {
+        const egg = roomEggs(game.house.day).find((e) => near(e.tx, e.ty));
+        if (egg) examine(egg);
+      }
       return;
     }
     const [tx, ty] = frontTile(p);

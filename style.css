@@ -34,6 +34,7 @@ html, body { margin: 0; height: 100%; background: #0d1226; color: #e8ecff; font-
 #dialog { position: absolute; left: calc(4px * var(--s)); right: calc(4px * var(--s)); bottom: calc(4px * var(--s)); min-height: calc(52px * var(--s)); padding: calc(6px * var(--s)) calc(8px * var(--s)); background: linear-gradient(#2a3a9a, #18206a); border: calc(1.5px * var(--s)) solid #fff; border-radius: calc(3px * var(--s)); box-shadow: 0 0 0 calc(1px * var(--s)) #0a0f33; font-size: calc(6px * var(--s)); line-height: 1.35; }
 #dialog[hidden] { display: none; }
 #speaker { position: absolute; top: calc(-9px * var(--s)); left: calc(6px * var(--s)); padding: 0 calc(5px * var(--s)); background: #18206a; border: calc(1.5px * var(--s)) solid #ffd85a; color: #ffd85a; font-weight: bold; font-size: calc(5.5px * var(--s)); }
+#text a { color: #ffd85a; word-break: break-all; }
 #text { white-space: pre-wrap; min-height: calc(16px * var(--s)); }
 #letter { margin: calc(4px * var(--s)) auto 0; width: calc(22px * var(--s)); height: calc(22px * var(--s)); line-height: calc(22px * var(--s)); text-align: center; font-size: calc(16px * var(--s)); font-weight: bold; color: #ffd85a; border: calc(1.5px * var(--s)) solid #ffd85a; background: #3a2f10; }
 #choices { list-style: none; margin: calc(4px * var(--s)) 0 0; padding: 0; }
