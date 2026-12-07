@@ -300,7 +300,7 @@ async function boot() {
       return;
     }
     const [tx, ty] = frontTile(p);
-    const obj = world.objects.find((o) => o.tx === tx && o.ty === ty);
+    const obj = world.objects.find((o) => (o.tx === tx && o.ty === ty) || o.also?.some(([x, y]) => x === tx && y === ty));
     if (obj) { examine(obj); return; }
     const d = world.doors.get(`${tx},${ty}`);
     if (d?.type === 'house' && !isUnlocked(d.day)) { lastBump = 0; bump(d.day); }
