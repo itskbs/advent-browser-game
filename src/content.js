@@ -447,7 +447,7 @@ export const GIFT = {
 
 // Alle Eastereggs sind definiert, aber nur die Ids in ENABLED_EGGS sind im Spiel sichtbar und zählen in der HUD-Anzeige.
 // Ein neues Easteregg freischalten: seine Id hier eintragen (z. B. 'grave') und deployen.
-export const ENABLED_EGGS = ['kunde'];
+export const ENABLED_EGGS = ['kunde', 'karl', 'keeper'];
 
 const JOSHUA = 'Joshua';
 const EGG_DEFS = [
@@ -462,6 +462,29 @@ const EGG_DEFS = [
       ['npc', 'Ja, das trinke ich abends immer gerne.'],
       [JOSHUA, 'Bist du denn überhaupt schon volljährig?'],
       ['npc', 'Öh, jaaa. Ich merk mir mein Alter immer so: https://www.youtube.com/shorts/Mvppyf2iZrY'],
+    ],
+  },
+  // Person auf der Dorfkarte (ohne `day`), mit Dialog wie der Spätikunde
+  {
+    id: 'karl', kind: 'person', tx: 31, ty: 19,
+    npc: { name: 'Karl Ess', pal: { tunic: '#6a1b9a', hat: '#e0b088', skin: '#e0b088', bald: true } },
+    lines: [
+      ['npc', 'Hey! Welche Superkraft hättest du gerne?'],
+      [JOSHUA, 'Hmm, weiß nicht. Vielleicht Teleportieren oder die Zukunft sehen können? Was ist es bei dir?'],
+      ['npc', 'https://www.youtube.com/shorts/hwqZVZK_LLo'],
+      [JOSHUA, 'Ah, okay.'],
+      ['npc', 'Aber deine Antwort ist auch nicht schlecht. Naja bis bald!'],
+    ],
+  },
+  // Tierpfleger links, rechts daneben ein Busch mit Schlange davor (`also` = weitere Felder, die zum Objekt gehören)
+  {
+    id: 'keeper', kind: 'keeper', tx: 12, ty: 20, also: [[13, 20]],
+    npc: { name: 'Tierpfleger', pal: { tunic: '#558b2f', hat: '#bfa66a', skin: '#f0c090', beard: false } },
+    lines: [
+      [JOSHUA, 'Woow, eine Schlange!?'],
+      ['npc', 'Nicht zu nah kommen. Die Schlange kann mit einem Biss einen ganzen Elefanten töten!'],
+      [JOSHUA, 'Wieso braucht die Schlange so viel Gift?'],
+      ['npc', 'https://www.instagram.com/reel/DeQ3BnvAOdg/?cnvx=M2pqd2FoaWswemRu'],
     ],
   },
   { id: 'grave', kind: 'grave', tx: 3, ty: 20, text: ['Hier ruht der letzte Keks.', 'Er wurde um 3:00 Uhr nachts gegessen. Du weißt schon, von wem.'] },

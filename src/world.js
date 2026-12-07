@@ -127,7 +127,11 @@ export function buildWorld() {
 
   // Objekte (Easter Eggs) blockieren ihr Feld
   const objects = EGGS.filter((e) => !e.day).map((e) => ({ ...e }));
-  for (const o of objects) { tiles[o.ty][o.tx] = tiles[o.ty][o.tx] === T.PATH ? T.PATH : T.GRASS; solid[o.ty][o.tx] = true; }
+  for (const o of objects) {
+    for (const [x, y] of [[o.tx, o.ty], ...(o.also ?? [])]) {
+      tiles[y][x] = tiles[y][x] === T.PATH ? T.PATH : T.GRASS; solid[y][x] = true;
+    }
+  }
 
   for (let y = 0; y < MAP_H; y++) for (let x = 0; x < MAP_W; x++) {
     if (tiles[y][x] === T.TREE || tiles[y][x] === T.WATER || tiles[y][x] === T.MARSH) solid[y][x] = true;

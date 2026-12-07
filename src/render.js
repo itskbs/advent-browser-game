@@ -67,6 +67,14 @@ export function drawChar(ctx, x, y, dir, step, pal) {
   rect(ctx, pal.skin, bx + 2, by + 8, 2, 3);
   rect(ctx, pal.skin, bx + 12, by + 8, 2, 3);
   rect(ctx, pal.skin, bx + 3, by + 1, 10, 7);
+  if (pal.bald) { // Glatze: kein Hut, nur Gesicht und ein Glanzpunkt
+    rect(ctx, pal.skin, bx + 4, by, 8, 1);
+    rect(ctx, 'rgba(255,255,255,.45)', bx + 5, by + 1, 3, 1);
+    if (dir === 'down') { rect(ctx, '#222', bx + 5, by + 4, 2, 2); rect(ctx, '#222', bx + 9, by + 4, 2, 2); }
+    else if (dir === 'left') rect(ctx, '#222', bx + 4, by + 4, 2, 2);
+    else if (dir === 'right') rect(ctx, '#222', bx + 10, by + 4, 2, 2);
+    return;
+  }
   if (dir === 'up') {
     rect(ctx, pal.hat, bx + 2, by, 12, 6);
     rect(ctx, pal.hat, bx + 5, by + 6, 6, 1);
@@ -355,6 +363,26 @@ function drawEgg(ctx, o, t) {
     drawChar(ctx, x + 8, y + 15, 'left', 0, { tunic: '#1565c0', hat: '#c0392b', skin: '#f0c090', beard: true });
     rect(ctx, '#6b4423', x - 12, y + 2, 14, 1);
     rect(ctx, '#ddd', x - 12, y + 2, 1, 14 + Math.floor(t / 500) % 2);
+  } else if (o.kind === 'keeper') {
+    drawChar(ctx, x + 8, y + 15, 'right', 0, o.npc.pal);
+    const bx = x + TILE; // Feld rechts daneben: Busch mit Schlange davor
+    rect(ctx, 'rgba(0,0,0,.2)', bx + 2, y + 13, 12, 3);
+    rect(ctx, '#2f7d32', bx + 1, y + 4, 14, 9);
+    rect(ctx, '#46a047', bx + 3, y + 2, 10, 4);
+    rect(ctx, '#fff', bx + 3, y + 2, 10, 1);
+    rect(ctx, '#e84c4c', bx + 4, y + 6, 2, 2); rect(ctx, '#e84c4c', bx + 11, y + 5, 2, 2);
+    // Schlange: dunkle Kontur, hellgrüner Körper mit Rautenmuster, aufgerichteter Kopf
+    rect(ctx, '#10301a', bx, y + 9, 13, 6);            // Kontur Körper
+    rect(ctx, '#10301a', bx + 9, y + 3, 7, 8);         // Kontur Hals + Kopf
+    rect(ctx, '#aed581', bx + 1, y + 10, 11, 4);       // Körper
+    rect(ctx, '#7cb342', bx + 1, y + 13, 11, 1);       // Bauchschatten
+    for (let i = 0; i < 3; i++) rect(ctx, '#e6a817', bx + 2 + i * 4, y + 11, 2, 2); // Muster
+    rect(ctx, '#aed581', bx + 10, y + 5, 3, 6);        // Hals
+    rect(ctx, '#aed581', bx + 10, y + 4, 5, 4);        // Kopf
+    rect(ctx, '#111', bx + 13, y + 5, 1, 2);           // Auge
+    if (Math.floor(t / 400) % 2) rect(ctx, '#e53935', bx + 15, y + 6, 1, 1); // Zunge züngelt
+  } else if (o.kind === 'person') {
+    drawChar(ctx, x + 8, y + 15, 'down', 0, o.npc.pal);
   } else if (o.kind === 'koyer') {
     drawKoyer(ctx, x, y);
   } else if (o.kind === 'manhole') {
