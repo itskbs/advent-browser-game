@@ -381,6 +381,14 @@ function drawEgg(ctx, o, t) {
     rect(ctx, '#aed581', bx + 10, y + 4, 5, 4);        // Kopf
     rect(ctx, '#111', bx + 13, y + 5, 1, 2);           // Auge
     if (Math.floor(t / 400) % 2) rect(ctx, '#e53935', bx + 15, y + 6, 1, 1); // Zunge züngelt
+  } else if (o.kind === 'chili') {
+    drawChar(ctx, x + 8, y + 15, 'down', 0, o.npc.pal);
+    const gx = x + 13, gy = y + 6;                     // Chiliöl-Glas in der rechten Hand
+    rect(ctx, '#111', gx + 1, gy, 3, 1);               // Deckel
+    rect(ctx, '#d32f2f', gx, gy + 1, 5, 5);            // rotes Öl
+    rect(ctx, '#ffcdd2', gx + 1, gy + 2, 1, 2);        // Glanzpunkt
+    rect(ctx, '#fff', gx + 1, gy + 4, 3, 1);           // Etikett
+    rect(ctx, '#f0c090', gx - 1, gy + 3, 2, 2);        // Hand
   } else if (o.kind === 'person') {
     drawChar(ctx, x + 8, y + 15, 'down', 0, o.npc.pal);
   } else if (o.kind === 'koyer') {

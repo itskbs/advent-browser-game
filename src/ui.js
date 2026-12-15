@@ -34,7 +34,8 @@ export function createUI() {
 
   // Fertigen Text setzen; https-Links werden anklickbar (öffnen im neuen Tab, ohne den Dialog weiterzuschalten)
   function setFinalText(str) {
-    const parts = str.split(/(https?:\/\/\S+)/);
+    // Nachgestellte Satzzeichen und schließende Klammern gehören nicht zum Link
+    const parts = str.split(/(https?:\/\/[^\s)\]]*[^\s)\].,!?])/);
     if (parts.length === 1) { textEl.textContent = str; return; }
     textEl.replaceChildren(...parts.map((s, i) => {
       if (i % 2 === 0) return document.createTextNode(s);
