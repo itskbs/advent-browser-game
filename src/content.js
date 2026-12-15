@@ -447,7 +447,7 @@ export const GIFT = {
 
 // Alle Eastereggs sind definiert, aber nur die Ids in ENABLED_EGGS sind im Spiel sichtbar und zählen in der HUD-Anzeige.
 // Ein neues Easteregg freischalten: seine Id hier eintragen (z. B. 'grave') und deployen.
-export const ENABLED_EGGS = ['kunde', 'karl', 'keeper'];
+export const ENABLED_EGGS = ['kunde', 'karl', 'keeper', 'rainer', 'chili'];
 
 const JOSHUA = 'Joshua';
 const EGG_DEFS = [
@@ -474,6 +474,24 @@ const EGG_DEFS = [
       ['npc', 'https://www.youtube.com/shorts/hwqZVZK_LLo'],
       [JOSHUA, 'Ah, okay.'],
       ['npc', 'Aber deine Antwort ist auch nicht schlecht. Naja bis bald!'],
+    ],
+  },
+  // Zweite Person in Haus 13 (Sudoku-Haus), wie der Spätikunde in Haus 2
+  {
+    id: 'rainer', kind: 'npc', day: 13, tx: 2, ty: 5,
+    npc: { name: 'Rainer Winkler', pal: { tunic: '#455a64', hat: '#37474f', skin: '#f0c090', beard: false } },
+    lines: [
+      ['npc', 'Hallo! Hast du das Rätsel schon gelöst? Ich bin noch dran...'],
+      [JOSHUA, 'Kann ich dir vielleicht helfen?'],
+      ['npc', 'Ich komme immer bei mehrstelligen Zahlen durcheinander... (https://www.youtube.com/watch?v=rrAlfXtBCQc)'],
+    ],
+  },
+  // Person mit Chiliöl in der Hand auf der Dorfkarte
+  {
+    id: 'chili', kind: 'chili', tx: 44, ty: 18,
+    npc: { name: 'Verrückter Chinese', pal: { tunic: '#b71c1c', hat: '#212121', skin: '#f0c090', beard: false } },
+    lines: [
+      ['npc', 'Hey du da! Kennst du das schon?! Das Zeug macht echt süchig! https://www.instagram.com/reel/DbSdq5-MtQU/?evlk=aDNhaWY0dGhwMmF5'],
     ],
   },
   // Tierpfleger links, rechts daneben ein Busch mit Schlange davor (`also` = weitere Felder, die zum Objekt gehören)
