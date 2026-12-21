@@ -447,7 +447,7 @@ export const GIFT = {
 
 // Alle Eastereggs sind definiert, aber nur die Ids in ENABLED_EGGS sind im Spiel sichtbar und zählen in der HUD-Anzeige.
 // Ein neues Easteregg freischalten: seine Id hier eintragen (z. B. 'grave') und deployen.
-export const ENABLED_EGGS = ['kunde', 'karl', 'keeper', 'rainer', 'chili'];
+export const ENABLED_EGGS = ['kunde', 'karl', 'keeper', 'rainer', 'chili', 'shelter', 'guitar'];
 
 const JOSHUA = 'Joshua';
 const EGG_DEFS = [
@@ -504,6 +504,17 @@ const EGG_DEFS = [
       [JOSHUA, 'Wieso braucht die Schlange so viel Gift?'],
       ['npc', 'https://www.instagram.com/reel/DeQ3BnvAOdg/?cnvx=M2pqd2FoaWswemRu'],
     ],
+  },
+  // Zwei Betrunkene vor einem kleinen Blech-Unterstand (Unterstand liegt auf den zwei Feldern darüber, `also`).
+  // `openUrl` = kein Dialog, sondern der Link wird direkt in einem neuen Tab geöffnet.
+  {
+    id: 'shelter', kind: 'shelter', tx: 54, ty: 20, also: [[55, 20], [54, 19], [55, 19]],
+    openUrl: 'https://www.youtube.com/shorts/lpWsHcoyyCw',
+  },
+  // Mädchen mit Gitarre auf der Dorfkarte; beim Ansprechen öffnet sich direkt das Video (wie `shelter`)
+  {
+    id: 'guitar', kind: 'guitar', tx: 13, ty: 14,
+    openUrl: 'https://www.youtube.com/shorts/3c_a9oC9Rs8',
   },
   { id: 'grave', kind: 'grave', tx: 3, ty: 20, text: ['Hier ruht der letzte Keks.', 'Er wurde um 3:00 Uhr nachts gegessen. Du weißt schon, von wem.'] },
   { id: 'snowman', kind: 'snowman', tx: 40, ty: 14, text: ['Der Schneemann flüstert:', '„Ich bin nicht dick. Ich habe nur Winterspeck!“'] },

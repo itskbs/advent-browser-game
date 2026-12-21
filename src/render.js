@@ -389,6 +389,38 @@ function drawEgg(ctx, o, t) {
     rect(ctx, '#ffcdd2', gx + 1, gy + 2, 1, 2);        // Glanzpunkt
     rect(ctx, '#fff', gx + 1, gy + 4, 3, 1);           // Etikett
     rect(ctx, '#f0c090', gx - 1, gy + 3, 2, 2);        // Hand
+  } else if (o.kind === 'shelter') {
+    // kleiner Blech-Unterstand (zwei Felder breit) auf der Zeile über den Figuren
+    const sx = x, sy = y - TILE;
+    rect(ctx, '#10161c', sx, sy - 3, 32, 19);             // Kontur
+    rect(ctx, '#78909c', sx + 1, sy - 2, 30, 4);          // Wellblechdach
+    for (let i = 0; i < 6; i++) rect(ctx, '#546e7a', sx + 2 + i * 5, sy - 2, 1, 4);
+    rect(ctx, '#b0bec5', sx + 1, sy - 2, 30, 1);          // Glanzkante
+    rect(ctx, '#90a4ae', sx + 2, sy + 2, 28, 13);         // Wand
+    for (let i = 0; i < 9; i++) rect(ctx, '#78909c', sx + 3 + i * 3, sy + 2, 1, 13);
+    rect(ctx, '#1b1f24', sx + 9, sy + 4, 14, 11);         // dunkle Öffnung
+    rect(ctx, '#8d6e63', sx + 3, sy + 6, 2, 2);           // Rostflecken
+    rect(ctx, '#8d6e63', sx + 26, sy + 10, 2, 3);
+    // zwei Betrunkene, schwanken leicht hin und her, jeder mit Flasche in der Hand
+    const sway1 = Math.round(Math.sin(t / 350)), sway2 = Math.round(Math.sin(t / 350 + 2.4));
+    drawChar(ctx, x + 8 + sway1, y + 15, 'down', 0, { tunic: '#37474f', hat: '#8d6e63', skin: '#f0c090', beard: true });
+    drawChar(ctx, x + TILE + 8 + sway2, y + 15, 'down', 0, { tunic: '#6d4c41', hat: '#455a64', skin: '#e0b088', beard: false });
+    rect(ctx, '#2e7d32', x + 12 + sway1, y + 8, 2, 5);    // Flasche links
+    rect(ctx, '#c8e6c9', x + 12 + sway1, y + 8, 1, 2);
+    rect(ctx, '#2e7d32', x + TILE + 2 + sway2, y + 8, 2, 5); // Flasche rechts
+    rect(ctx, '#c8e6c9', x + TILE + 2 + sway2, y + 8, 1, 2);
+  } else if (o.kind === 'guitar') {
+    drawChar(ctx, x + 8, y + 15, 'down', 0, { tunic: '#e91e63', hat: '#8d5524', skin: '#f0c090', beard: false });
+    rect(ctx, '#8d5524', x + 1, y + 3, 2, 7);             // lange Haare links und rechts
+    rect(ctx, '#8d5524', x + 13, y + 3, 2, 7);
+    rect(ctx, '#b5651d', x + 5, y + 10, 8, 5);            // Gitarrenkorpus
+    rect(ctx, '#d98e3f', x + 6, y + 11, 6, 3);
+    rect(ctx, '#3e2723', x + 8, y + 12, 2, 2);            // Schallloch
+    rect(ctx, '#5d4037', x + 12, y + 3, 2, 8);            // Hals
+    rect(ctx, '#3e2723', x + 12, y + 1, 3, 3);            // Kopfplatte
+    const ny = y - 2 - Math.floor(t / 250) % 6;           // Notenzeichen steigt auf
+    rect(ctx, '#ffd85a', x + 1, ny, 2, 2);
+    rect(ctx, '#ffd85a', x + 2, ny - 3, 1, 3);
   } else if (o.kind === 'person') {
     drawChar(ctx, x + 8, y + 15, 'down', 0, o.npc.pal);
   } else if (o.kind === 'koyer') {
