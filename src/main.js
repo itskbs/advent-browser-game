@@ -277,9 +277,16 @@ async function boot() {
   }
 
   async function examine(obj) {
+    // Link direkt beim Tastendruck öffnen (sonst blockt der Browser den Popup); klappt das nicht, zeigen wir ihn als Link im Dialog
+    let popupBlocked = false;
+    if (obj.openUrl) {
+      const w = window.open(obj.openUrl, '_blank');
+      if (w) w.opener = null; else popupBlocked = true;
+    }
     await flow(async () => {
       if (obj.lines) for (const [who, text] of obj.lines) await ui.say(who === 'npc' ? obj.npc.name : who, text);
-      else for (const line of obj.text) await ui.say('', line);
+      else if (obj.text) for (const line of obj.text) await ui.say('', line);
+      if (popupBlocked) await ui.say('', obj.openUrl);
       if (!state.eggs[obj.id]) {
         state.findEgg(obj.id);
         ui.toast(`Easteregg gefunden! (${EGGS.filter((e) => state.eggs[e.id]).length}/${EGGS.length})`);
